@@ -26,3 +26,6 @@ qiskit-ibm.json
 *apikey*
 *api_key*
 *credentials*
+
+# v2 resume cache (schwinger/results_io.py)
+.cache/

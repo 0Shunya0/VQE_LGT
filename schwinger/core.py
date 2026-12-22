@@ -4,11 +4,21 @@ Not reimplemented -- copied as-is so every downstream script reuses the exact
 Hamiltonian / ansatz / observable / VQE / noise code the paper's noiseless
 results were produced with. Only these top imports were added since the
 notebook relies on its own cell 1 for them.
+
+V1 / LEGACY MODULE.  Kept so the v1 ansatz and results can be re-examined.  New code
+uses schwinger/lattice.py.  Two things to know when reading it:
+  * "Q_tot = 0" here means HALF FILLING (N_0 + N_1 = N).  For even N that is the
+    neutral sector; for odd N it has staggered charge Q_tot = +1, so every odd-N
+    result produced through this module is not the neutral model.
+  * build_H_full / build_H_subspace are wrappers around lattice.build_H: same
+    matrices as before, in the interleaved, bit-0-occupied basis.
 """
 import numpy as np
 from math import comb
 from scipy.linalg import eigh
 from scipy.optimize import minimize
+
+import schwinger.lattice as lattice
 
 # ===== hamiltonian.py =====
 """
@@ -71,7 +81,7 @@ def _single_Z(q, nq):
 
 
 def sector_dim(N):
-    """Dimension of the Q_tot = 0 sector, C(2N, N)."""
+    """Dimension of the half-filled sector, C(2N, N) (neutral only for even N)."""
     return comb(2 * N, N)
 
 
@@ -94,48 +104,15 @@ def build_H_full(x, K, N=2, F=2, convention=CONVENTION_DEFAULT):
     Used for the gauge-invariant vs hardware-efficient comparison, where the
     unconstrained ansatz must be able to leave the physical sector.
     """
-    nu0, nu1 = nu_of(K, x, convention)
-    nu = [nu0, nu1]
-    nq = N * F
-    dim = 2 ** nq
-    H = np.zeros((dim, dim), dtype=complex)
-    Imat = np.eye(dim, dtype=complex)
-
-    # kinetic hop
-    for n in range(N - 1):
-        for f in range(F):
-            p1, p2 = n * F + f, (n + 1) * F + f
-            z_str = list(range(p1 + 1, p2))
-            for G in (_X2, _Y2):
-                ops = [_I2] * nq
-                ops[p1] = G
-                ops[p2] = G
-                for qz in z_str:
-                    ops[qz] = _Z2
-                H += -x / 2 * kron_list(ops)
-
-    # chemical potential
-    for n in range(N):
-        for f in range(F):
-            q = n * F + f
-            H += nu[f] / 2 * (_single_Z(q, nq) + Imat)
-
-    # electric field: sum_{ne} (sum_{k<=ne} Q_k)^2, with charge background
-    for ne in range(N - 1):
-        cumQ = np.zeros((dim, dim), dtype=complex)
-        for k in range(ne + 1):
-            for f in range(F):
-                q = k * F + f
-                cumQ += (Imat + _single_Z(q, nq)) / 2
-            cumQ -= F / 2.0 * (1 - (-1) ** k) * Imat
-        H += cumQ @ cumQ
-    return H
+    assert F == 2
+    H = lattice.build_H(N, x, nu=nu_of(K, x, convention))
+    return lattice.operator_to_interleaved(H, N).toarray().astype(complex)
 
 
 # --- Physical-sector (C(2N,N) x C(2N,N)) Hamiltonian, fast ------------------
 
 def physical_basis(N, F=2):
-    """Integer labels of the Q_tot=0 sector (MSB-first), and a reverse index."""
+    """Labels of the half-filled sector (MSB-first; neutral only for even N), and a reverse index."""
     nq = N * F
     basis = [s for s in range(2 ** nq)
              if sum(1 - 2 * ((s >> (nq - 1 - q)) & 1) for q in range(nq)) == 0]
@@ -149,49 +126,11 @@ def build_H_subspace(x, K, N=2, F=2, convention=CONVENTION_DEFAULT):
     Returns (H, basis) with H of shape (C(2N,N), C(2N,N)).  Bug-fixes (1) and (2)
     above are applied.
     """
-    nu0, nu1 = nu_of(K, x, convention)
-    nu = [nu0, nu1]
-    nq = N * F
-    basis, basis_idx = physical_basis(N, F)
-    H = np.zeros((len(basis), len(basis)), dtype=complex)
-
-    # kinetic: |01> -> |10> only, set both H[i,j] and H[j,i] (fix #1)
-    for n in range(N - 1):
-        for f in range(F):
-            p1, p2 = n * F + f, (n + 1) * F + f
-            z_str = list(range(p1 + 1, p2))
-            for i, si in enumerate(basis):
-                b1 = (si >> (nq - 1 - p1)) & 1
-                b2 = (si >> (nq - 1 - p2)) & 1
-                if b1 == 0 and b2 == 1:
-                    z_sign = 1
-                    for qz in z_str:
-                        z_sign *= (1 - 2 * ((si >> (nq - 1 - qz)) & 1))
-                    sj = si ^ (1 << (nq - 1 - p1)) ^ (1 << (nq - 1 - p2))
-                    if sj in basis_idx:
-                        j = basis_idx[sj]
-                        H[i, j] += -x * z_sign
-                        H[j, i] += -x * z_sign
-
-    # diagonal: chemical potential + electric field with charge background (fix #2)
-    for i, si in enumerate(basis):
-        diag = 0.0
-        for n in range(N):
-            for f in range(F):
-                q = n * F + f
-                bq = (si >> (nq - 1 - q)) & 1
-                diag += nu[f] * (1 - bq)        # (nu_f/2)(Z+1) = nu_f * (1-b)
-        for ne in range(N - 1):
-            cumQ = 0.0
-            for k in range(ne + 1):
-                for f in range(F):
-                    q = k * F + f
-                    cumQ += (1 - ((si >> (nq - 1 - q)) & 1))
-                cumQ -= F / 2.0 * (1 - (-1) ** k)
-            diag += cumQ ** 2
-        H[i, i] += diag
-
-    return H, basis
+    assert F == 2
+    basis, _ = physical_basis(N, F)
+    H = lattice.build_H(N, x, nu=nu_of(K, x, convention))
+    H = lattice.operator_to_interleaved(H, N)[basis][:, basis]
+    return H.toarray().astype(complex), basis
 
 
 def ground_state(x, K, N=2, F=2, convention=CONVENTION_DEFAULT):
@@ -338,6 +277,8 @@ the physical sector; a hardware-efficient ansatz that leaks reports
 
 
 def build_operators(N=2, F=2):
+    """v1 diagnostics.  Q_tot counts particles relative to half filling; the
+    staggered charge is lattice.q_tot_diag (they differ by 1 at odd N)."""
     nq = N * F
     dim = 2 ** nq
     Imat = np.eye(dim, dtype=complex)

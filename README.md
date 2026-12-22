@@ -71,6 +71,50 @@ versions, which remain in git history. What is not: the manuscript
 regenerates them (`experiments/exp04_gradvar.py` is byte-identical; the
 COBYLA-heavy sweeps match to optimizer tolerance).
 
+## v2: conventions and data (in progress)
+
+The v2 rebuild lives in `schwinger/lattice.py` (conventions and the single
+Hamiltonian builder), `schwinger/dmrg.py`, `scripts/phase*.py` and `results/v2/`.
+Everything below this section describes the v1 code and numbers.
+
+- **Site origin.** Sites are n = 0..N-1 with zero background charge on n = 0
+  (Melzer et al., arXiv:2504.20824): Q_n = n_{n,0} + n_{n,1} - (1 - (-1)^n). The
+  N = 2 benchmark energies do not fix this origin. **Every odd-N energy at K != 0
+  depends on it**; odd-N energies at K = 0 and all even-N neutral energies do not.
+- **Neutral sector.** N_0 + N_1 = 2 floor(N/2). The v1 "neutral" sector was half
+  filling, which at odd N has charge +1.
+- **Mass.** The lattice mass is zero. With the additive mass shift
+  m_lat = m - N_f g^2 a / 8 (Dempsey et al., PRR 4, 043133) this corresponds to a
+  continuum mass **m/g = 1/(4 sqrt(x))**: 0.2500, 0.1768, 0.1250, 0.0884, 0.0625,
+  0.0442 at x = 1, 2, 4, 8, 16, 32. It is not the chiral limit at finite x.
+
+Environment (Linux or WSL, Python 3.13): `pip install -r requirements-v2.txt`.
+
+| command | output |
+|---|---|
+| `python scripts/phase0_foundations.py` | `results/v2/phase0_foundations.json` |
+| `python scripts/phase1_ed.py` | `results/v2/phase1_ed.json`, `phase1_ksweep.json` |
+| `python scripts/phase1_dmrg.py` (after `phase1_ed.py`) | `results/v2/phase1_dmrg.json` |
+| `python scripts/phase1_report.py` (after both) | `results/v2/phase1_validation.json`, `.md`: per-point validation, misses flagged |
+| `python scripts/phase2_hf.py` | `results/v2/phase2_hf.json`: GHF / UHF / RHF, GHF on a K grid, UHF-vs-ED fidelities |
+| `python scripts/phase2_v1.py` | `results/v2/phase2_v1_slater.json`, `phase2_seeded.json`, `phase2_params.json` |
+| `python scripts/phase2_refstates.py` | `results/v2/phase2_refstates.json` |
+| `python scripts/phase2_analysis.py` (after the three above) | `results/v2/phase2_hf_error.json`, `phase2_kc.json` |
+| `python scripts/phase2_figures.py` | draft figures in `results/v2/figures/` |
+| `python scripts/phase3_gates.py` | `results/v2/phase3_gates.json`: CX counts of UHF + L LUCJ layers (line, all-to-all, ladder) |
+| `python scripts/phase3_lucj.py` | `results/v2/phase3_lucj.json`, `phase3_lucj_params.npz`: LUCJ on the UHF seed, N = 2..12 |
+| `python scripts/phase3_analysis.py` (after the two above and `phase2_analysis.py`) | `results/v2/phase3_summary.json`: K_c(L), thresholds, costs |
+| `python scripts/phase3_figures.py` | `results/v2/figures/phase3_kc`, `phase3_cost` |
+| `python -m pytest tests/test_foundations.py tests/test_phase1.py tests/test_phase2.py tests/test_phase3.py` | v2 tests |
+
+Phase 3 (`schwinger/lucj.py`): the spin-unbalanced LUCJ operator of ffsim (flavor 0 =
+alpha) on the UHF determinant, with an exact adjoint gradient. `phase3_lucj.py` takes
+about 11 h (10 h 55 min wall time, measured) on 20 worker processes (12-core laptop);
+`phase3_gates.py` takes about 1 min on 6 workers; the analysis and figure scripts take seconds.
+The compute tiers per N are listed in its docstring and in `docs/revision_notes.md`.
+
+Long sweeps cache finished points in `.cache/v2/` and resume after an interruption.
+
 ## Install
 
 ```bash

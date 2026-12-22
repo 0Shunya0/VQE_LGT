@@ -1,0 +1,2072 @@
+{
+  "meta": {
+    "script": "scripts/phase2_analysis.py",
+    "git_commit": "2d8bf82204c2e83ee97eb1647706c407ebb67f72",
+    "code_sha256": "ca856721c351434527eb2aee7b19075840b64d8b63ab31bee5e60255f305eec4",
+    "python": "3.13.12",
+    "platform": "Linux",
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "physics-tenpy": "1.1.1",
+      "ffsim": "0.0.87",
+      "qiskit": "2.6.3",
+      "qiskit-aer": "0.18.4"
+    },
+    "conventions": [
+      "Site origin n=0 (zero background on the first site). Energies at odd N and K != 0 depend on this choice; odd N at K=0 and all even-N neutral energies do not.",
+      "Lattice mass m_lat = 0 corresponds to continuum m/g = 1/(4 sqrt(x)) for N_f = 2, from m_lat = m - N_f g^2 a/8 (Dempsey et al., PRR 4, 043133)."
+    ],
+    "parameters": {
+      "slopes_derived": {
+        "1": 2.0,
+        "2": 2.82842712474619,
+        "4": 4.0,
+        "8": 5.65685424949238,
+        "16": 8.0,
+        "32": 11.313708498984761
+      },
+      "slope_formula": "2 sqrt(x)"
+    },
+    "seeds": null,
+    "uncertainty": "K_c_exact_err: ED eigen-residual, or for DMRG the triplet's last-chi energy change plus the singlet dmrg_error, divided by the slope"
+  },
+  "data": {
+    "inner": [
+      {
+        "N": 2,
+        "x": 1,
+        "Lg": 2.0,
+        "m_over_g": 0.25,
+        "slope": 2.0,
+        "source": "ED",
+        "K_c_exact": 1.0706680578276822,
+        "K_c_exact_err": 4.579669976578771e-16,
+        "K_c_UHF": 1.060517318556184,
+        "ratio_UHF_exact": 0.9905192471211914,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 0.0
+      },
+      {
+        "N": 3,
+        "x": 1,
+        "Lg": 3.0,
+        "m_over_g": 0.25,
+        "slope": 2.0,
+        "source": "ED",
+        "K_c_exact": 0.962506389624406,
+        "K_c_exact_err": 1.716419248298374e-15,
+        "K_c_UHF": 0.9514039808747441,
+        "ratio_UHF_exact": 0.9884651064456887,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 8.856330764894208e-12
+      },
+      {
+        "N": 4,
+        "x": 1,
+        "Lg": 4.0,
+        "m_over_g": 0.25,
+        "slope": 2.0,
+        "source": "ED",
+        "K_c_exact": 0.8791553473030533,
+        "K_c_exact_err": 3.9956170798447725e-15,
+        "K_c_UHF": 0.9003529163823876,
+        "ratio_UHF_exact": 1.0241112894829805,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 8.876109747737457e-11
+      },
+      {
+        "N": 5,
+        "x": 1,
+        "Lg": 5.0,
+        "m_over_g": 0.25,
+        "slope": 2.0,
+        "source": "ED",
+        "K_c_exact": 0.8451788507228211,
+        "K_c_exact_err": 6.408444866077907e-15,
+        "K_c_UHF": 0.8853782712316338,
+        "ratio_UHF_exact": 1.04756321159058,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 9.717218798047785e-11
+      },
+      {
+        "N": 6,
+        "x": 1,
+        "Lg": 6.0,
+        "m_over_g": 0.25,
+        "slope": 2.0,
+        "source": "ED",
+        "K_c_exact": 0.8116053807623325,
+        "K_c_exact_err": 8.465559513677929e-15,
+        "K_c_UHF": 0.8661781284200103,
+        "ratio_UHF_exact": 1.0672404951362178,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 9.745272137016856e-11
+      },
+      {
+        "N": 7,
+        "x": 1,
+        "Lg": 7.0,
+        "m_over_g": 0.25,
+        "slope": 2.0,
+        "source": "ED",
+        "K_c_exact": 0.7936658218376935,
+        "K_c_exact_err": 4.9855521175209765e-15,
+        "K_c_UHF": 0.8593460780717024,
+        "ratio_UHF_exact": 1.0827555558357413,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 9.805020734184351e-11
+      },
+      {
+        "N": 8,
+        "x": 1,
+        "Lg": 8.0,
+        "m_over_g": 0.25,
+        "slope": 2.0,
+        "source": "ED",
+        "K_c_exact": 0.7781856895937351,
+        "K_c_exact_err": 1.3497544926237969e-14,
+        "K_c_UHF": 0.8558273108376611,
+        "ratio_UHF_exact": 1.0997726150482927,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 5.129888256872304e-11
+      },
+      {
+        "N": 9,
+        "x": 1,
+        "Lg": 9.0,
+        "m_over_g": 0.25,
+        "slope": 2.0,
+        "source": "ED",
+        "K_c_exact": 0.7677680937597624,
+        "K_c_exact_err": 1.4026774709715476e-14,
+        "K_c_UHF": 0.8552162227453124,
+        "ratio_UHF_exact": 1.1138991444113238,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 9.759815860792906e-11
+      },
+      {
+        "N": 10,
+        "x": 1,
+        "Lg": 10.0,
+        "m_over_g": 0.25,
+        "slope": 2.0,
+        "source": "ED",
+        "K_c_exact": 0.7593616357748894,
+        "K_c_exact_err": 4.6105717633784804e-14,
+        "K_c_UHF": 0.8544346939128218,
+        "ratio_UHF_exact": 1.125201292320905,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 3.0597627992453555e-09
+      },
+      {
+        "N": 11,
+        "x": 1,
+        "Lg": 11.0,
+        "m_over_g": 0.25,
+        "slope": 2.0,
+        "source": "ED",
+        "K_c_exact": 0.7530040781361502,
+        "K_c_exact_err": 2.0141062974336734e-14,
+        "K_c_UHF": 0.8539386164857774,
+        "ratio_UHF_exact": 1.134042485665499,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 1.8463499355138675e-10
+      },
+      {
+        "N": 12,
+        "x": 1,
+        "Lg": 12.0,
+        "m_over_g": 0.25,
+        "slope": 2.0,
+        "source": "ED",
+        "K_c_exact": 0.7478856723370209,
+        "K_c_exact_err": 3.3756870800136884e-14,
+        "K_c_UHF": 0.8538642635840858,
+        "ratio_UHF_exact": 1.1417042673325979,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 2.791301963846175e-10
+      },
+      {
+        "N": 14,
+        "x": 1,
+        "Lg": 14.0,
+        "m_over_g": 0.25,
+        "slope": 2.0,
+        "source": "ED",
+        "K_c_exact": 0.7404342730666258,
+        "K_c_exact_err": 5.772618078714983e-14,
+        "K_c_UHF": 0.8538182776463827,
+        "ratio_UHF_exact": 1.1531317615946641,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 5.389463751771719e-10
+      },
+      {
+        "N": 16,
+        "x": 1,
+        "Lg": 16.0,
+        "m_over_g": 0.25,
+        "slope": 2.0,
+        "source": "DMRG",
+        "K_c_exact": 0.7353415390468978,
+        "K_c_exact_err": 7.666232093583858e-10,
+        "K_c_UHF": 0.8537853493245393,
+        "ratio_UHF_exact": 1.161073193867384,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 8.96150240231509e-11
+      },
+      {
+        "N": 20,
+        "x": 1,
+        "Lg": 20.0,
+        "m_over_g": 0.25,
+        "slope": 2.0,
+        "source": "DMRG",
+        "K_c_exact": 0.7290407145412985,
+        "K_c_exact_err": 1.4310810314555056e-09,
+        "K_c_UHF": 0.853782953678774,
+        "ratio_UHF_exact": 1.1711046264624074,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 6.53682392397801e-09
+      },
+      {
+        "N": 24,
+        "x": 1,
+        "Lg": 24.0,
+        "m_over_g": 0.25,
+        "slope": 2.0,
+        "source": "DMRG",
+        "K_c_exact": 0.7254461563950958,
+        "K_c_exact_err": 2.228508932944351e-09,
+        "K_c_UHF": 0.8537830397679045,
+        "ratio_UHF_exact": 1.1769075240684206,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 2.4225552875123763e-10
+      },
+      {
+        "N": 30,
+        "x": 1,
+        "Lg": 30.0,
+        "m_over_g": 0.25,
+        "slope": 2.0,
+        "source": "DMRG",
+        "K_c_exact": 0.7223922000613445,
+        "K_c_exact_err": 3.5140921283982607e-09,
+        "K_c_UHF": 0.853783074545845,
+        "ratio_UHF_exact": 1.181883019325711,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 1.6624960430264036e-09
+      },
+      {
+        "N": 40,
+        "x": 1,
+        "Lg": 40.0,
+        "m_over_g": 0.25,
+        "slope": 2.0,
+        "source": "DMRG",
+        "K_c_exact": 0.7199282459516603,
+        "K_c_exact_err": 2.0161614600056055e-09,
+        "K_c_UHF": 0.853782714697445,
+        "ratio_UHF_exact": 1.1859275136077554,
+        "UHF_sector_converged": false,
+        "UHF_sector_residual": 2.4794983883990446e-07
+      },
+      {
+        "N": 50,
+        "x": 1,
+        "Lg": 50.0,
+        "m_over_g": 0.25,
+        "slope": 2.0,
+        "source": "DMRG",
+        "K_c_exact": 0.7187540334125373,
+        "K_c_exact_err": 1.248423586730496e-11,
+        "K_c_UHF": 0.853783072449005,
+        "ratio_UHF_exact": 1.1878654348489286,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 9.777633861179501e-09
+      },
+      {
+        "N": 60,
+        "x": 1,
+        "Lg": 60.0,
+        "m_over_g": 0.25,
+        "slope": 2.0,
+        "source": "DMRG",
+        "K_c_exact": 0.7181047561908187,
+        "K_c_exact_err": 2.1095798833679145e-11,
+        "K_c_UHF": 0.8537830725690583,
+        "ratio_UHF_exact": 1.1889394481912976,
+        "UHF_sector_converged": false,
+        "UHF_sector_residual": 9.234895799810856e-08
+      },
+      {
+        "N": 2,
+        "x": 2,
+        "Lg": 1.414213562373095,
+        "m_over_g": 0.17677669529663687,
+        "slope": 2.82842712474619,
+        "source": "ED",
+        "K_c_exact": 1.3818722074732805,
+        "K_c_exact_err": 5.280858414569281e-16,
+        "K_c_UHF": 1.3745415905880927,
+        "ratio_UHF_exact": 0.9946951557129933,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 0.0
+      },
+      {
+        "N": 3,
+        "x": 2,
+        "Lg": 2.1213203435596424,
+        "m_over_g": 0.17677669529663687,
+        "slope": 2.82842712474619,
+        "source": "ED",
+        "K_c_exact": 1.1447333021320194,
+        "K_c_exact_err": 1.2517733831462688e-15,
+        "K_c_UHF": 1.1366264526443643,
+        "ratio_UHF_exact": 0.9929181325706552,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 2.002784568117313e-12
+      },
+      {
+        "N": 4,
+        "x": 2,
+        "Lg": 2.82842712474619,
+        "m_over_g": 0.17677669529663687,
+        "slope": 2.82842712474619,
+        "source": "ED",
+        "K_c_exact": 0.986810084341275,
+        "K_c_exact_err": 2.3386350134968348e-15,
+        "K_c_UHF": 0.9922037248554574,
+        "ratio_UHF_exact": 1.0054657330724206,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 6.417145159033363e-11
+      },
+      {
+        "N": 5,
+        "x": 2,
+        "Lg": 3.5355339059327373,
+        "m_over_g": 0.17677669529663687,
+        "slope": 2.82842712474619,
+        "source": "ED",
+        "K_c_exact": 0.9113859772540459,
+        "K_c_exact_err": 7.142543960155176e-15,
+        "K_c_UHF": 0.9239900441083587,
+        "ratio_UHF_exact": 1.013829559779149,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 6.176368015285445e-11
+      },
+      {
+        "N": 6,
+        "x": 2,
+        "Lg": 4.242640687119285,
+        "m_over_g": 0.17677669529663687,
+        "slope": 2.82842712474619,
+        "source": "ED",
+        "K_c_exact": 0.8313603571359222,
+        "K_c_exact_err": 1.2263090032227262e-14,
+        "K_c_UHF": 0.8522871011926265,
+        "ratio_UHF_exact": 1.0251716886390856,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 8.486043082215012e-11
+      },
+      {
+        "N": 7,
+        "x": 2,
+        "Lg": 4.949747468305833,
+        "m_over_g": 0.17677669529663687,
+        "slope": 2.82842712474619,
+        "source": "ED",
+        "K_c_exact": 0.7934695843150666,
+        "K_c_exact_err": 1.0581512907350643e-14,
+        "K_c_UHF": 0.8233097532044527,
+        "ratio_UHF_exact": 1.0376071994179141,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 8.915892860663807e-11
+      },
+      {
+        "N": 8,
+        "x": 2,
+        "Lg": 5.65685424949238,
+        "m_over_g": 0.17677669529663687,
+        "slope": 2.82842712474619,
+        "source": "ED",
+        "K_c_exact": 0.7521684508109419,
+        "K_c_exact_err": 6.267486892819722e-15,
+        "K_c_UHF": 0.7915253742706175,
+        "ratio_UHF_exact": 1.0523246134788602,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 9.246019706055182e-11
+      },
+      {
+        "N": 9,
+        "x": 2,
+        "Lg": 6.363961030678928,
+        "m_over_g": 0.17677669529663687,
+        "slope": 2.82842712474619,
+        "source": "ED",
+        "K_c_exact": 0.7287117751069877,
+        "K_c_exact_err": 1.2293825014306003e-14,
+        "K_c_UHF": 0.7777690145816833,
+        "ratio_UHF_exact": 1.067320497829877,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 9.611782462243243e-11
+      },
+      {
+        "N": 10,
+        "x": 2,
+        "Lg": 7.071067811865475,
+        "m_over_g": 0.17677669529663687,
+        "slope": 2.82842712474619,
+        "source": "ED",
+        "K_c_exact": 0.7056233526111337,
+        "K_c_exact_err": 1.8139441603265043e-14,
+        "K_c_UHF": 0.7641342247737757,
+        "ratio_UHF_exact": 1.082920827302731,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 3.339178244110004e-10
+      },
+      {
+        "N": 11,
+        "x": 2,
+        "Lg": 7.7781745930520225,
+        "m_over_g": 0.17677669529663687,
+        "slope": 2.82842712474619,
+        "source": "ED",
+        "K_c_exact": 0.6901030462032155,
+        "K_c_exact_err": 2.673686220134472e-14,
+        "K_c_UHF": 0.757571580804013,
+        "ratio_UHF_exact": 1.097765884344365,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 1.1540127298655881e-10
+      },
+      {
+        "N": 12,
+        "x": 2,
+        "Lg": 8.48528137423857,
+        "m_over_g": 0.17677669529663687,
+        "slope": 2.82842712474619,
+        "source": "ED",
+        "K_c_exact": 0.6760376330310065,
+        "K_c_exact_err": 3.14003594899862e-14,
+        "K_c_UHF": 0.7518810469162898,
+        "ratio_UHF_exact": 1.1121881537056455,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 1.5263723322387426e-10
+      },
+      {
+        "N": 14,
+        "x": 2,
+        "Lg": 9.899494936611665,
+        "m_over_g": 0.17677669529663687,
+        "slope": 2.82842712474619,
+        "source": "ED",
+        "K_c_exact": 0.6562432913925849,
+        "K_c_exact_err": 6.187340010946944e-14,
+        "K_c_UHF": 0.7465834210999636,
+        "ratio_UHF_exact": 1.1376625573050385,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 9.01713258406679e-09
+      },
+      {
+        "N": 16,
+        "x": 2,
+        "Lg": 11.31370849898476,
+        "m_over_g": 0.17677669529663687,
+        "slope": 2.82842712474619,
+        "source": "DMRG",
+        "K_c_exact": 0.6424601823272675,
+        "K_c_exact_err": 3.759391700853423e-10,
+        "K_c_UHF": 0.7443436139890166,
+        "ratio_UHF_exact": 1.1585832623785077,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 9.923366320234873e-10
+      },
+      {
+        "N": 20,
+        "x": 2,
+        "Lg": 14.14213562373095,
+        "m_over_g": 0.17677669529663687,
+        "slope": 2.82842712474619,
+        "source": "DMRG",
+        "K_c_exact": 0.625175342107885,
+        "K_c_exact_err": 7.903041549675278e-10,
+        "K_c_UHF": 0.74303232801026,
+        "ratio_UHF_exact": 1.1885182891330937,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 1.648621836329086e-10
+      },
+      {
+        "N": 24,
+        "x": 2,
+        "Lg": 16.97056274847714,
+        "m_over_g": 0.17677669529663687,
+        "slope": 2.82842712474619,
+        "source": "DMRG",
+        "K_c_exact": 0.6152380728074578,
+        "K_c_exact_err": 1.3088140006711917e-09,
+        "K_c_UHF": 0.742810877869733,
+        "ratio_UHF_exact": 1.207355186066646,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 2.0476572985336687e-10
+      },
+      {
+        "N": 30,
+        "x": 2,
+        "Lg": 21.213203435596423,
+        "m_over_g": 0.17677669529663687,
+        "slope": 2.82842712474619,
+        "source": "DMRG",
+        "K_c_exact": 0.6067810323214214,
+        "K_c_exact_err": 2.228240047292939e-09,
+        "K_c_UHF": 0.742769257345717,
+        "ratio_UHF_exact": 1.2241141660345447,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 7.603685235134429e-09
+      },
+      {
+        "N": 40,
+        "x": 2,
+        "Lg": 28.2842712474619,
+        "m_over_g": 0.17677669529663687,
+        "slope": 2.82842712474619,
+        "source": "DMRG",
+        "K_c_exact": 0.5999720446554253,
+        "K_c_exact_err": 1.5512570535047731e-09,
+        "K_c_UHF": 0.7427662146411429,
+        "ratio_UHF_exact": 1.238001372326817,
+        "UHF_sector_converged": false,
+        "UHF_sector_residual": 1.5871272191700403e-07
+      },
+      {
+        "N": 50,
+        "x": 2,
+        "Lg": 35.35533905932737,
+        "m_over_g": 0.17677669529663687,
+        "slope": 2.82842712474619,
+        "source": "DMRG",
+        "K_c_exact": 0.5967415829307874,
+        "K_c_exact_err": 2.609644395208468e-09,
+        "K_c_UHF": 0.7427661749625502,
+        "ratio_UHF_exact": 1.2447032286816508,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 4.676548638259502e-09
+      },
+      {
+        "N": 60,
+        "x": 2,
+        "Lg": 42.426406871192846,
+        "m_over_g": 0.17677669529663687,
+        "slope": 2.82842712474619,
+        "source": "DMRG",
+        "K_c_exact": 0.5949626148375807,
+        "K_c_exact_err": 3.760183610493149e-09,
+        "K_c_UHF": 0.7427661741625214,
+        "ratio_UHF_exact": 1.2484249524909894,
+        "UHF_sector_converged": false,
+        "UHF_sector_residual": 1.074318564153318e-07
+      },
+      {
+        "N": 2,
+        "x": 4,
+        "Lg": 1.0,
+        "m_over_g": 0.125,
+        "slope": 4.0,
+        "source": "ED",
+        "K_c_exact": 1.9333974071730988,
+        "K_c_exact_err": 4.002966042486721e-16,
+        "K_c_UHF": 1.9299573609201732,
+        "ratio_UHF_exact": 0.9982207246993491,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 0.0
+      },
+      {
+        "N": 3,
+        "x": 4,
+        "Lg": 1.5,
+        "m_over_g": 0.125,
+        "slope": 4.0,
+        "source": "ED",
+        "K_c_exact": 1.4991180628402643,
+        "K_c_exact_err": 2.4424906541753444e-15,
+        "K_c_UHF": 1.4949159071092666,
+        "ratio_UHF_exact": 0.9971969147493052,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 9.468212681490094e-14
+      },
+      {
+        "N": 4,
+        "x": 4,
+        "Lg": 2.0,
+        "m_over_g": 0.125,
+        "slope": 4.0,
+        "source": "ED",
+        "K_c_exact": 1.2664630543516764,
+        "K_c_exact_err": 4.013248925611465e-15,
+        "K_c_UHF": 1.2670827412840149,
+        "ratio_UHF_exact": 1.000489305179657,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 3.1465512108339266e-11
+      },
+      {
+        "N": 5,
+        "x": 4,
+        "Lg": 2.5,
+        "m_over_g": 0.125,
+        "slope": 4.0,
+        "source": "ED",
+        "K_c_exact": 1.120807395956732,
+        "K_c_exact_err": 1.2381760123935212e-14,
+        "K_c_UHF": 1.1234328898849668,
+        "ratio_UHF_exact": 1.002342502322617,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 3.988808913187502e-11
+      },
+      {
+        "N": 6,
+        "x": 4,
+        "Lg": 3.0,
+        "m_over_g": 0.125,
+        "slope": 4.0,
+        "source": "ED",
+        "K_c_exact": 0.9826342596395019,
+        "K_c_exact_err": 1.251539405262081e-14,
+        "K_c_UHF": 0.9875752491486551,
+        "ratio_UHF_exact": 1.0050283098321504,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 4.5947587138434456e-11
+      },
+      {
+        "N": 7,
+        "x": 4,
+        "Lg": 3.5,
+        "m_over_g": 0.125,
+        "slope": 4.0,
+        "source": "ED",
+        "K_c_exact": 0.9147262290812108,
+        "K_c_exact_err": 9.52417975154044e-15,
+        "K_c_UHF": 0.9235912755179818,
+        "ratio_UHF_exact": 1.0096914750609867,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 5.752277273182132e-11
+      },
+      {
+        "N": 8,
+        "x": 4,
+        "Lg": 4.0,
+        "m_over_g": 0.125,
+        "slope": 4.0,
+        "source": "ED",
+        "K_c_exact": 0.8329742137016423,
+        "K_c_exact_err": 3.513476771323773e-14,
+        "K_c_UHF": 0.8451430612366266,
+        "ratio_UHF_exact": 1.0146089126587814,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 7.899659291645427e-11
+      },
+      {
+        "N": 9,
+        "x": 4,
+        "Lg": 4.5,
+        "m_over_g": 0.125,
+        "slope": 4.0,
+        "source": "ED",
+        "K_c_exact": 0.7924443767824503,
+        "K_c_exact_err": 8.732746652022045e-15,
+        "K_c_UHF": 0.809832150854966,
+        "ratio_UHF_exact": 1.021941948964437,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 8.335742813116236e-11
+      },
+      {
+        "N": 10,
+        "x": 4,
+        "Lg": 5.0,
+        "m_over_g": 0.125,
+        "slope": 4.0,
+        "source": "ED",
+        "K_c_exact": 0.7422953639758365,
+        "K_c_exact_err": 1.6570584484362336e-14,
+        "K_c_UHF": 0.7641508509394299,
+        "ratio_UHF_exact": 1.0294431139196834,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 8.644495043744828e-11
+      },
+      {
+        "N": 11,
+        "x": 4,
+        "Lg": 5.5,
+        "m_over_g": 0.125,
+        "slope": 4.0,
+        "source": "ED",
+        "K_c_exact": 0.7144623847686731,
+        "K_c_exact_err": 3.3004508519009904e-14,
+        "K_c_UHF": 0.7422080110529095,
+        "ratio_UHF_exact": 1.0388342715806091,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 8.35281226091626e-11
+      },
+      {
+        "N": 12,
+        "x": 4,
+        "Lg": 6.0,
+        "m_over_g": 0.125,
+        "slope": 4.0,
+        "source": "ED",
+        "K_c_exact": 0.6822753642375776,
+        "K_c_exact_err": 5.858514081727946e-14,
+        "K_c_UHF": 0.7153226828640271,
+        "ratio_UHF_exact": 1.0484369220386243,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 9.212369728573325e-11
+      },
+      {
+        "N": 14,
+        "x": 4,
+        "Lg": 7.0,
+        "m_over_g": 0.125,
+        "slope": 4.0,
+        "source": "ED",
+        "K_c_exact": 0.6402521151485683,
+        "K_c_exact_err": 5.988112212562823e-14,
+        "K_c_UHF": 0.6851000456174461,
+        "ratio_UHF_exact": 1.070047297631295,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 9.521199195480408e-11
+      },
+      {
+        "N": 16,
+        "x": 4,
+        "Lg": 8.0,
+        "m_over_g": 0.125,
+        "slope": 4.0,
+        "source": "DMRG",
+        "K_c_exact": 0.6096974711784249,
+        "K_c_exact_err": 3.1588598403686774e-10,
+        "K_c_UHF": 0.6662526728623561,
+        "ratio_UHF_exact": 1.0927594493292243,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 9.725983196079314e-11
+      },
+      {
+        "N": 20,
+        "x": 4,
+        "Lg": 10.0,
+        "m_over_g": 0.125,
+        "slope": 4.0,
+        "source": "DMRG",
+        "K_c_exact": 0.5694072817004816,
+        "K_c_exact_err": 1.892406231718269e-09,
+        "K_c_UHF": 0.6472996744967077,
+        "ratio_UHF_exact": 1.136795568478871,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 4.564005373324897e-09
+      },
+      {
+        "N": 24,
+        "x": 4,
+        "Lg": 12.0,
+        "m_over_g": 0.125,
+        "slope": 4.0,
+        "source": "DMRG",
+        "K_c_exact": 0.5450760874845315,
+        "K_c_exact_err": 6.108209049671132e-09,
+        "K_c_UHF": 0.6401966831383561,
+        "ratio_UHF_exact": 1.1745088398443528,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 8.252955165305301e-11
+      },
+      {
+        "N": 30,
+        "x": 4,
+        "Lg": 15.0,
+        "m_over_g": 0.125,
+        "slope": 4.0,
+        "source": "DMRG",
+        "K_c_exact": 0.5236650189931567,
+        "K_c_exact_err": 1.9733043643554993e-08,
+        "K_c_UHF": 0.6370422308646084,
+        "ratio_UHF_exact": 1.2165071329176056,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 5.4540436429496785e-09
+      },
+      {
+        "N": 40,
+        "x": 4,
+        "Lg": 20.0,
+        "m_over_g": 0.125,
+        "slope": 4.0,
+        "source": "DMRG",
+        "K_c_exact": 0.5060006304787663,
+        "K_c_exact_err": 6.436530551906987e-08,
+        "K_c_UHF": 0.6362634169909143,
+        "ratio_UHF_exact": 1.257436016213846,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 9.518596270515843e-09
+      },
+      {
+        "N": 50,
+        "x": 4,
+        "Lg": 25.0,
+        "m_over_g": 0.125,
+        "slope": 4.0,
+        "source": "DMRG",
+        "K_c_exact": 0.4975197791083943,
+        "K_c_exact_err": 1.3331215970476227e-07,
+        "K_c_UHF": 0.6362068444341276,
+        "ratio_UHF_exact": 1.2787568879658906,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 3.038227909065415e-09
+      },
+      {
+        "N": 60,
+        "x": 4,
+        "Lg": 30.0,
+        "m_over_g": 0.125,
+        "slope": 4.0,
+        "source": "DMRG",
+        "K_c_exact": 0.49283493879086393,
+        "K_c_exact_err": 2.1822815349767438e-07,
+        "K_c_UHF": 0.6362027627146745,
+        "ratio_UHF_exact": 1.2909043426903812,
+        "UHF_sector_converged": false,
+        "UHF_sector_residual": 2.0481622536576902e-07
+      },
+      {
+        "N": 2,
+        "x": 8,
+        "Lg": 0.7071067811865475,
+        "m_over_g": 0.08838834764831843,
+        "slope": 5.65685424949238,
+        "source": "ED",
+        "K_c_exact": 2.7621017182261958,
+        "K_c_exact_err": 7.529898907871222e-16,
+        "K_c_UHF": 2.760768716264224,
+        "ratio_UHF_exact": 0.9995173957739588,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 1.2560739669470201e-15
+      },
+      {
+        "N": 3,
+        "x": 8,
+        "Lg": 1.0606601717798212,
+        "m_over_g": 0.08838834764831843,
+        "slope": 5.65685424949238,
+        "source": "ED",
+        "K_c_exact": 2.052637880921355,
+        "K_c_exact_err": 2.4973849386715747e-15,
+        "K_c_UHF": 2.0508322202840223,
+        "ratio_UHF_exact": 0.9991203218774651,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 4.2679848615209374e-13
+      },
+      {
+        "N": 4,
+        "x": 8,
+        "Lg": 1.414213562373095,
+        "m_over_g": 0.08838834764831843,
+        "slope": 5.65685424949238,
+        "source": "ED",
+        "K_c_exact": 1.7433120443393821,
+        "K_c_exact_err": 1.057556635506844e-14,
+        "K_c_UHF": 1.74324390434911,
+        "ratio_UHF_exact": 0.9999609134862039,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 1.1452186477590724e-11
+      },
+      {
+        "N": 5,
+        "x": 8,
+        "Lg": 1.7677669529663687,
+        "m_over_g": 0.08838834764831843,
+        "slope": 5.65685424949238,
+        "source": "ED",
+        "K_c_exact": 1.4885878692424825,
+        "K_c_exact_err": 1.4857162738531793e-14,
+        "K_c_UHF": 1.4888904528243934,
+        "ratio_UHF_exact": 1.000203268875263,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 2.5187362922784986e-11
+      },
+      {
+        "N": 6,
+        "x": 8,
+        "Lg": 2.1213203435596424,
+        "m_over_g": 0.08838834764831843,
+        "slope": 5.65685424949238,
+        "source": "ED",
+        "K_c_exact": 1.2906259217299125,
+        "K_c_exact_err": 1.323416672221761e-14,
+        "K_c_UHF": 1.2913133450857706,
+        "ratio_UHF_exact": 1.0005326278856514,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 3.2643471605211985e-11
+      },
+      {
+        "N": 7,
+        "x": 8,
+        "Lg": 2.4748737341529163,
+        "m_over_g": 0.08838834764831843,
+        "slope": 5.65685424949238,
+        "source": "ED",
+        "K_c_exact": 1.1724180460790559,
+        "K_c_exact_err": 1.3849596853205717e-14,
+        "K_c_UHF": 1.1744204318844425,
+        "ratio_UHF_exact": 1.001707911109082,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 4.882953910068729e-11
+      },
+      {
+        "N": 8,
+        "x": 8,
+        "Lg": 2.82842712474619,
+        "m_over_g": 0.08838834764831843,
+        "slope": 5.65685424949238,
+        "source": "ED",
+        "K_c_exact": 1.0439014408906648,
+        "K_c_exact_err": 1.4876320154026605e-14,
+        "K_c_UHF": 1.0463422808807519,
+        "ratio_UHF_exact": 1.0023381900766462,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 4.283492657481409e-11
+      },
+      {
+        "N": 9,
+        "x": 8,
+        "Lg": 3.181980515339464,
+        "m_over_g": 0.08838834764831843,
+        "slope": 5.65685424949238,
+        "source": "ED",
+        "K_c_exact": 0.9777056066042025,
+        "K_c_exact_err": 2.5710477160166438e-14,
+        "K_c_UHF": 0.9823143198353337,
+        "ratio_UHF_exact": 1.0047138046463069,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 5.946333319086866e-11
+      },
+      {
+        "N": 10,
+        "x": 8,
+        "Lg": 3.5355339059327373,
+        "m_over_g": 0.08838834764831843,
+        "slope": 5.65685424949238,
+        "source": "ED",
+        "K_c_exact": 0.8914475345104893,
+        "K_c_exact_err": 2.2829131584208205e-14,
+        "K_c_UHF": 0.8969050608768043,
+        "ratio_UHF_exact": 1.0061220948570033,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 7.005423411013118e-11
+      },
+      {
+        "N": 11,
+        "x": 8,
+        "Lg": 3.8890872965260113,
+        "m_over_g": 0.08838834764831843,
+        "slope": 5.65685424949238,
+        "source": "ED",
+        "K_c_exact": 0.848407194459657,
+        "K_c_exact_err": 4.9958434184038845e-14,
+        "K_c_UHF": 0.8566835570017507,
+        "ratio_UHF_exact": 1.0097551772263846,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 6.502978211287825e-11
+      },
+      {
+        "N": 12,
+        "x": 8,
+        "Lg": 4.242640687119285,
+        "m_over_g": 0.08838834764831843,
+        "slope": 5.65685424949238,
+        "source": "ED",
+        "K_c_exact": 0.7888291579929577,
+        "K_c_exact_err": 2.4712002511448292e-14,
+        "K_c_UHF": 0.7985249918241752,
+        "ratio_UHF_exact": 1.01229142423676,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 7.678820141925511e-11
+      },
+      {
+        "N": 14,
+        "x": 8,
+        "Lg": 4.949747468305833,
+        "m_over_g": 0.08838834764831843,
+        "slope": 5.65685424949238,
+        "source": "ED",
+        "K_c_exact": 0.7154362641364087,
+        "K_c_exact_err": 2.8235415168023716e-14,
+        "K_c_UHF": 0.7303887348115932,
+        "ratio_UHF_exact": 1.0208997941881424,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 8.455700603618391e-11
+      },
+      {
+        "N": 16,
+        "x": 8,
+        "Lg": 5.65685424949238,
+        "m_over_g": 0.08838834764831843,
+        "slope": 5.65685424949238,
+        "source": "DMRG",
+        "K_c_exact": 0.6606130326659476,
+        "K_c_exact_err": 2.3804711877910504e-09,
+        "K_c_UHF": 0.6815857627274055,
+        "ratio_UHF_exact": 1.031747375580559,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 8.82901844798007e-11
+      },
+      {
+        "N": 20,
+        "x": 8,
+        "Lg": 7.071067811865475,
+        "m_over_g": 0.08838834764831843,
+        "slope": 5.65685424949238,
+        "source": "DMRG",
+        "K_c_exact": 0.5849777130321117,
+        "K_c_exact_err": 1.0531918949465639e-08,
+        "K_c_UHF": 0.6193345136090652,
+        "ratio_UHF_exact": 1.058731811164005,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 9.497463677826895e-11
+      },
+      {
+        "N": 24,
+        "x": 8,
+        "Lg": 8.48528137423857,
+        "m_over_g": 0.08838834764831843,
+        "slope": 5.65685424949238,
+        "source": "DMRG",
+        "K_c_exact": 0.536265081010994,
+        "K_c_exact_err": 3.640034025788662e-08,
+        "K_c_UHF": 0.5845612198553427,
+        "ratio_UHF_exact": 1.0900601970079766,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 6.467770438065929e-10
+      },
+      {
+        "N": 30,
+        "x": 8,
+        "Lg": 10.606601717798211,
+        "m_over_g": 0.08838834764831843,
+        "slope": 5.65685424949238,
+        "source": "DMRG",
+        "K_c_exact": 0.49041166274030806,
+        "K_c_exact_err": 1.3494696984600766e-07,
+        "K_c_UHF": 0.558506342913137,
+        "ratio_UHF_exact": 1.1388520815192924,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 3.6746945140214857e-09
+      },
+      {
+        "N": 40,
+        "x": 8,
+        "Lg": 14.14213562373095,
+        "m_over_g": 0.08838834764831843,
+        "slope": 5.65685424949238,
+        "source": "DMRG",
+        "K_c_exact": 0.44963818186400434,
+        "K_c_exact_err": 5.738402556483908e-07,
+        "K_c_UHF": 0.5440503270174282,
+        "ratio_UHF_exact": 1.2099735942397778,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 8.545525924130934e-10
+      },
+      {
+        "N": 50,
+        "x": 8,
+        "Lg": 17.677669529663685,
+        "m_over_g": 0.08838834764831843,
+        "slope": 5.65685424949238,
+        "source": "DMRG",
+        "K_c_exact": 0.4289047835575051,
+        "K_c_exact_err": 1.4419980656802932e-06,
+        "K_c_UHF": 0.5407974963384357,
+        "ratio_UHF_exact": 1.260880076582146,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 2.9462829126180393e-10
+      },
+      {
+        "N": 60,
+        "x": 8,
+        "Lg": 21.213203435596423,
+        "m_over_g": 0.08838834764831843,
+        "slope": 5.65685424949238,
+        "source": "DMRG",
+        "K_c_exact": 0.417118242380896,
+        "K_c_exact_err": 2.7715712610947687e-06,
+        "K_c_UHF": 0.5400932285347617,
+        "ratio_UHF_exact": 1.294820445761204,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 4.142396958196936e-09
+      },
+      {
+        "N": 2,
+        "x": 16,
+        "Lg": 0.5,
+        "m_over_g": 0.0625,
+        "slope": 8.0,
+        "source": "ED",
+        "K_c_exact": 3.945552766306366,
+        "K_c_exact_err": 1.961044852356119e-15,
+        "K_c_UHF": 3.9450690233776338,
+        "ratio_UHF_exact": 0.9998773953974552,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 0.0
+      },
+      {
+        "N": 3,
+        "x": 16,
+        "Lg": 0.75,
+        "m_over_g": 0.0625,
+        "slope": 8.0,
+        "source": "ED",
+        "K_c_exact": 2.8627634859758406,
+        "K_c_exact_err": 2.8951074449790722e-15,
+        "K_c_UHF": 2.8620593044560896,
+        "ratio_UHF_exact": 0.9997540203641688,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 1.7731656092367492e-14
+      },
+      {
+        "N": 4,
+        "x": 16,
+        "Lg": 1.0,
+        "m_over_g": 0.0625,
+        "slope": 8.0,
+        "source": "ED",
+        "K_c_exact": 2.4572881201695864,
+        "K_c_exact_err": 6.732200546275783e-15,
+        "K_c_UHF": 2.457225335933342,
+        "ratio_UHF_exact": 0.9999744497864417,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 5.3289416197487075e-12
+      },
+      {
+        "N": 5,
+        "x": 16,
+        "Lg": 1.25,
+        "m_over_g": 0.0625,
+        "slope": 8.0,
+        "source": "ED",
+        "K_c_exact": 2.0480608363661617,
+        "K_c_exact_err": 1.3644829828944883e-14,
+        "K_c_UHF": 2.0480133077005114,
+        "ratio_UHF_exact": 0.9999767933330854,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 1.1035704143305899e-11
+      },
+      {
+        "N": 6,
+        "x": 16,
+        "Lg": 1.5,
+        "m_over_g": 0.0625,
+        "slope": 8.0,
+        "source": "ED",
+        "K_c_exact": 1.7851584931590665,
+        "K_c_exact_err": 1.3378026305652427e-14,
+        "K_c_UHF": 1.7851847535998466,
+        "ratio_UHF_exact": 1.000014710425366,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 1.7538898487160767e-11
+      },
+      {
+        "N": 7,
+        "x": 16,
+        "Lg": 1.75,
+        "m_over_g": 0.0625,
+        "slope": 8.0,
+        "source": "ED",
+        "K_c_exact": 1.5874476060541554,
+        "K_c_exact_err": 1.6930037732642938e-14,
+        "K_c_UHF": 1.5878030997509747,
+        "ratio_UHF_exact": 1.00022394042831,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 2.8428109802557093e-11
+      },
+      {
+        "N": 8,
+        "x": 16,
+        "Lg": 2.0,
+        "m_over_g": 0.0625,
+        "slope": 8.0,
+        "source": "ED",
+        "K_c_exact": 1.410467706200464,
+        "K_c_exact_err": 1.999377056944414e-14,
+        "K_c_UHF": 1.4107627502845546,
+        "ratio_UHF_exact": 1.0002091817365215,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 2.0659404203386437e-11
+      },
+      {
+        "N": 9,
+        "x": 16,
+        "Lg": 2.25,
+        "m_over_g": 0.0625,
+        "slope": 8.0,
+        "source": "ED",
+        "K_c_exact": 1.2998440838819825,
+        "K_c_exact_err": 5.891753730320907e-14,
+        "K_c_UHF": 1.3008359795683617,
+        "ratio_UHF_exact": 1.0007630882031766,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 3.284154903755287e-11
+      },
+      {
+        "N": 10,
+        "x": 16,
+        "Lg": 2.5,
+        "m_over_g": 0.0625,
+        "slope": 8.0,
+        "source": "ED",
+        "K_c_exact": 1.1745533849888972,
+        "K_c_exact_err": 1.991385021352706e-14,
+        "K_c_UHF": 1.1754482547052518,
+        "ratio_UHF_exact": 1.0007618808372538,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 3.673902801054247e-11
+      },
+      {
+        "N": 11,
+        "x": 16,
+        "Lg": 2.75,
+        "m_over_g": 0.0625,
+        "slope": 8.0,
+        "source": "ED",
+        "K_c_exact": 1.1055259150359973,
+        "K_c_exact_err": 3.100803373634183e-14,
+        "K_c_UHF": 1.1074995413949864,
+        "ratio_UHF_exact": 1.0017852375345944,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 3.980478057840512e-11
+      },
+      {
+        "N": 12,
+        "x": 16,
+        "Lg": 3.0,
+        "m_over_g": 0.0625,
+        "slope": 8.0,
+        "source": "ED",
+        "K_c_exact": 1.013720317508593,
+        "K_c_exact_err": 3.4679695866248256e-14,
+        "K_c_UHF": 1.015653053257921,
+        "ratio_UHF_exact": 1.0019065769087852,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 4.765847943182429e-11
+      },
+      {
+        "N": 14,
+        "x": 16,
+        "Lg": 3.5,
+        "m_over_g": 0.0625,
+        "slope": 8.0,
+        "source": "ED",
+        "K_c_exact": 0.8976467036302225,
+        "K_c_exact_err": 1.1705466460512284e-13,
+        "K_c_UHF": 0.9011058941631944,
+        "ratio_UHF_exact": 1.003853621384652,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 5.460073121114423e-11
+      },
+      {
+        "N": 16,
+        "x": 16,
+        "Lg": 4.0,
+        "m_over_g": 0.0625,
+        "slope": 8.0,
+        "source": "DMRG",
+        "K_c_exact": 0.8101961953729955,
+        "K_c_exact_err": 6.296637877767353e-09,
+        "K_c_UHF": 0.8156679004892453,
+        "ratio_UHF_exact": 1.0067535556788572,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 6.196685223488628e-11
+      },
+      {
+        "N": 20,
+        "x": 16,
+        "Lg": 5.0,
+        "m_over_g": 0.0625,
+        "slope": 8.0,
+        "source": "DMRG",
+        "K_c_exact": 0.6876142950050621,
+        "K_c_exact_err": 4.4656758291239385e-08,
+        "K_c_UHF": 0.6983921003937894,
+        "ratio_UHF_exact": 1.0156742020446914,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 8.47184840233965e-11
+      },
+      {
+        "N": 24,
+        "x": 16,
+        "Lg": 6.0,
+        "m_over_g": 0.0625,
+        "slope": 8.0,
+        "source": "DMRG",
+        "K_c_exact": 0.6062407361922908,
+        "K_c_exact_err": 1.578810469027303e-07,
+        "K_c_UHF": 0.6236181192900858,
+        "ratio_UHF_exact": 1.0286641627003488,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 8.593963178324125e-11
+      },
+      {
+        "N": 30,
+        "x": 16,
+        "Lg": 7.5,
+        "m_over_g": 0.0625,
+        "slope": 8.0,
+        "source": "DMRG",
+        "K_c_exact": 0.526034180992724,
+        "K_c_exact_err": 5.610154068103053e-07,
+        "K_c_UHF": 0.5547162838597615,
+        "ratio_UHF_exact": 1.0545251694726547,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 9.451865525067912e-11
+      },
+      {
+        "N": 40,
+        "x": 16,
+        "Lg": 10.0,
+        "m_over_g": 0.0625,
+        "slope": 8.0,
+        "source": "DMRG",
+        "K_c_exact": 0.449066316698719,
+        "K_c_exact_err": 2.281632288098975e-06,
+        "K_c_UHF": 0.49762438288098565,
+        "ratio_UHF_exact": 1.108131169888755,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 2.379964165717605e-09
+      },
+      {
+        "N": 50,
+        "x": 16,
+        "Lg": 12.5,
+        "m_over_g": 0.0625,
+        "slope": 8.0,
+        "source": "DMRG",
+        "K_c_exact": 0.4062991704200414,
+        "K_c_exact_err": 6.048766617758867e-06,
+        "K_c_UHF": 0.47339850547541573,
+        "ratio_UHF_exact": 1.165147605361846,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 1.3386924097655047e-09
+      },
+      {
+        "N": 60,
+        "x": 16,
+        "Lg": 15.0,
+        "m_over_g": 0.0625,
+        "slope": 8.0,
+        "source": "DMRG",
+        "K_c_exact": 0.3802829094787512,
+        "K_c_exact_err": 1.2493332483139186e-05,
+        "K_c_UHF": 0.4631067185127904,
+        "ratio_UHF_exact": 1.2177952439344821,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 8.929696866250596e-09
+      },
+      {
+        "N": 2,
+        "x": 32,
+        "Lg": 0.35355339059327373,
+        "m_over_g": 0.044194173824159216,
+        "slope": 11.313708498984761,
+        "source": "ED",
+        "K_c_exact": 5.6155513040625165,
+        "K_c_exact_err": 1.1749496091904411e-15,
+        "K_c_UHF": 5.615379083625939,
+        "ratio_UHF_exact": 0.9999693315175567,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 0.0
+      },
+      {
+        "N": 3,
+        "x": 32,
+        "Lg": 0.5303300858899106,
+        "m_over_g": 0.044194173824159216,
+        "slope": 11.313708498984761,
+        "source": "ED",
+        "K_c_exact": 4.023206972519297,
+        "K_c_exact_err": 7.105427357601002e-15,
+        "K_c_UHF": 4.022945476963889,
+        "ratio_UHF_exact": 0.9999350032058518,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 3.5906772855157807e-14
+      },
+      {
+        "N": 4,
+        "x": 32,
+        "Lg": 0.7071067811865475,
+        "m_over_g": 0.044194173824159216,
+        "slope": 11.313708498984761,
+        "source": "ED",
+        "K_c_exact": 3.4811374530095724,
+        "K_c_exact_err": 8.957442839735441e-15,
+        "K_c_UHF": 3.4811110086427886,
+        "ratio_UHF_exact": 0.9999924035269675,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 1.2848930658042636e-12
+      },
+      {
+        "N": 5,
+        "x": 32,
+        "Lg": 0.8838834764831843,
+        "m_over_g": 0.044194173824159216,
+        "slope": 11.313708498984761,
+        "source": "ED",
+        "K_c_exact": 2.860680295983502,
+        "K_c_exact_err": 1.9013906379609955e-14,
+        "K_c_UHF": 2.860630986115529,
+        "ratio_UHF_exact": 0.9999827628875402,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 3.4493738596273117e-12
+      },
+      {
+        "N": 6,
+        "x": 32,
+        "Lg": 1.0606601717798212,
+        "m_over_g": 0.044194173824159216,
+        "slope": 11.313708498984761,
+        "source": "ED",
+        "K_c_exact": 2.513487657581326,
+        "K_c_exact_err": 3.6526283959109234e-14,
+        "K_c_UHF": 2.51346983795893,
+        "ratio_UHF_exact": 0.9999929103998811,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 5.973153240061605e-12
+      },
+      {
+        "N": 7,
+        "x": 32,
+        "Lg": 1.2374368670764582,
+        "m_over_g": 0.044194173824159216,
+        "slope": 11.313708498984761,
+        "source": "ED",
+        "K_c_exact": 2.2021022181596095,
+        "K_c_exact_err": 1.805731474708945e-14,
+        "K_c_UHF": 2.2021451630596545,
+        "ratio_UHF_exact": 1.0000195017741187,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 1.6557207174893187e-11
+      },
+      {
+        "N": 8,
+        "x": 32,
+        "Lg": 1.414213562373095,
+        "m_over_g": 0.044194173824159216,
+        "slope": 11.313708498984761,
+        "source": "ED",
+        "K_c_exact": 1.96878788228843,
+        "K_c_exact_err": 2.747906811079158e-14,
+        "K_c_UHF": 1.9687966300965623,
+        "ratio_UHF_exact": 1.0000044432456188,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 1.7726055066652418e-11
+      },
+      {
+        "N": 9,
+        "x": 32,
+        "Lg": 1.590990257669732,
+        "m_over_g": 0.044194173824159216,
+        "slope": 11.313708498984761,
+        "source": "ED",
+        "K_c_exact": 1.78913173190429,
+        "K_c_exact_err": 2.7537649672153745e-14,
+        "K_c_UHF": 1.7893115531278303,
+        "ratio_UHF_exact": 1.000100507536887,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 1.3098001883740636e-11
+      },
+      {
+        "N": 10,
+        "x": 32,
+        "Lg": 1.7677669529663687,
+        "m_over_g": 0.044194173824159216,
+        "slope": 11.313708498984761,
+        "source": "ED",
+        "K_c_exact": 1.6218050472328545,
+        "K_c_exact_err": 5.5734458100626603e-14,
+        "K_c_UHF": 1.6218922179705482,
+        "ratio_UHF_exact": 1.0000537492085393,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 2.4635879968341176e-11
+      },
+      {
+        "N": 11,
+        "x": 32,
+        "Lg": 1.9445436482630056,
+        "m_over_g": 0.044194173824159216,
+        "slope": 11.313708498984761,
+        "source": "ED",
+        "K_c_exact": 1.508409425083197,
+        "K_c_exact_err": 6.46704142255514e-14,
+        "K_c_UHF": 1.5088093900359922,
+        "ratio_UHF_exact": 1.000265156757936,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 2.4769457908162343e-11
+      },
+      {
+        "N": 12,
+        "x": 32,
+        "Lg": 2.1213203435596424,
+        "m_over_g": 0.044194173824159216,
+        "slope": 11.313708498984761,
+        "source": "ED",
+        "K_c_exact": 1.382627500868898,
+        "K_c_exact_err": 6.617507112649433e-14,
+        "K_c_UHF": 1.3828808817738263,
+        "ratio_UHF_exact": 1.0001832604260867,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 2.567972596850446e-11
+      },
+      {
+        "N": 14,
+        "x": 32,
+        "Lg": 2.4748737341529163,
+        "m_over_g": 0.044194173824159216,
+        "slope": 11.313708498984761,
+        "source": "ED",
+        "K_c_exact": 1.2084605694228723,
+        "K_c_exact_err": 5.918832308602679e-14,
+        "K_c_UHF": 1.209003873955824,
+        "ratio_UHF_exact": 1.0004495839969452,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 4.572144082328294e-11
+      },
+      {
+        "N": 16,
+        "x": 32,
+        "Lg": 2.82842712474619,
+        "m_over_g": 0.044194173824159216,
+        "slope": 11.313708498984761,
+        "source": "DMRG",
+        "K_c_exact": 1.0763654431861704,
+        "K_c_exact_err": 1.7173796920479826e-08,
+        "K_c_UHF": 1.0773524689236462,
+        "ratio_UHF_exact": 1.0009169987235507,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 5.0899847159490654e-11
+      },
+      {
+        "N": 20,
+        "x": 32,
+        "Lg": 3.5355339059327373,
+        "m_over_g": 0.044194173824159216,
+        "slope": 11.313708498984761,
+        "source": "DMRG",
+        "K_c_exact": 0.8899348205052654,
+        "K_c_exact_err": 1.3473257309273738e-07,
+        "K_c_UHF": 0.8923413577265835,
+        "ratio_UHF_exact": 1.002704172447092,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 5.41538061622282e-11
+      },
+      {
+        "N": 24,
+        "x": 32,
+        "Lg": 4.242640687119285,
+        "m_over_g": 0.044194173824159216,
+        "slope": 11.313708498984761,
+        "source": "DMRG",
+        "K_c_exact": 0.7650986561633617,
+        "K_c_exact_err": 5.091765121356137e-07,
+        "K_c_UHF": 0.7696521236044476,
+        "ratio_UHF_exact": 1.00595147750477,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 6.971312869988043e-11
+      },
+      {
+        "N": 30,
+        "x": 32,
+        "Lg": 5.303300858899106,
+        "m_over_g": 0.044194173824159216,
+        "slope": 11.313708498984761,
+        "source": "DMRG",
+        "K_c_exact": 0.6402460962157884,
+        "K_c_exact_err": 1.9005621832550797e-06,
+        "K_c_UHF": 0.6492065934923206,
+        "ratio_UHF_exact": 1.0139953954104426,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 8.580709216064335e-11
+      },
+      {
+        "N": 40,
+        "x": 32,
+        "Lg": 7.071067811865475,
+        "m_over_g": 0.044194173824159216,
+        "slope": 11.313708498984761,
+        "source": "DMRG",
+        "K_c_exact": 0.5162705183738027,
+        "K_c_exact_err": 7.570282796100975e-06,
+        "K_c_UHF": 0.534725703870221,
+        "ratio_UHF_exact": 1.0357471225638646,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 9.287016171524487e-11
+      },
+      {
+        "N": 50,
+        "x": 32,
+        "Lg": 8.838834764831843,
+        "m_over_g": 0.044194173824159216,
+        "slope": 11.313708498984761,
+        "source": "DMRG",
+        "K_c_exact": 0.44344828484029525,
+        "K_c_exact_err": 1.883556442011448e-05,
+        "K_c_UHF": 0.47273928859144704,
+        "ratio_UHF_exact": 1.0660528064996366,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 9.626928911197499e-11
+      },
+      {
+        "N": 60,
+        "x": 32,
+        "Lg": 10.606601717798211,
+        "m_over_g": 0.044194173824159216,
+        "slope": 11.313708498984761,
+        "source": "DMRG",
+        "K_c_exact": 0.39649262678981495,
+        "K_c_exact_err": 3.739778378579173e-05,
+        "K_c_UHF": 0.4369529756167401,
+        "ratio_UHF_exact": 1.1020456525371243,
+        "UHF_sector_converged": true,
+        "UHF_sector_residual": 1.8268018763094126e-09
+      }
+    ],
+    "outer_x16": [
+      {
+        "N": 2,
+        "x": 16,
+        "exact": [
+          {
+            "K": -3.945552766306366,
+            "below": [
+              2,
+              0
+            ],
+            "above": [
+              1,
+              1
+            ]
+          },
+          {
+            "K": 3.945552766306366,
+            "below": [
+              1,
+              1
+            ],
+            "above": [
+              0,
+              2
+            ]
+          }
+        ],
+        "UHF": [
+          {
+            "K": -3.9450690233776338,
+            "below": [
+              2,
+              0
+            ],
+            "above": [
+              1,
+              1
+            ]
+          },
+          {
+            "K": 3.9450690233776338,
+            "below": [
+              1,
+              1
+            ],
+            "above": [
+              0,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "N": 3,
+        "x": 16,
+        "exact": [
+          {
+            "K": -2.8627634859758406,
+            "below": [
+              2,
+              0
+            ],
+            "above": [
+              1,
+              1
+            ]
+          },
+          {
+            "K": 2.8627634859758406,
+            "below": [
+              1,
+              1
+            ],
+            "above": [
+              0,
+              2
+            ]
+          }
+        ],
+        "UHF": [
+          {
+            "K": -2.8620593044560896,
+            "below": [
+              2,
+              0
+            ],
+            "above": [
+              1,
+              1
+            ]
+          },
+          {
+            "K": 2.8620593044560896,
+            "below": [
+              1,
+              1
+            ],
+            "above": [
+              0,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "N": 4,
+        "x": 16,
+        "exact": [
+          {
+            "K": -6.36476496209762,
+            "below": [
+              4,
+              0
+            ],
+            "above": [
+              3,
+              1
+            ]
+          },
+          {
+            "K": -2.4572881201695864,
+            "below": [
+              3,
+              1
+            ],
+            "above": [
+              2,
+              2
+            ]
+          },
+          {
+            "K": 2.4572881201695864,
+            "below": [
+              2,
+              2
+            ],
+            "above": [
+              1,
+              3
+            ]
+          },
+          {
+            "K": 6.36476496209762,
+            "below": [
+              1,
+              3
+            ],
+            "above": [
+              0,
+              4
+            ]
+          }
+        ],
+        "UHF": [
+          {
+            "K": -6.363302012725547,
+            "below": [
+              4,
+              0
+            ],
+            "above": [
+              3,
+              1
+            ]
+          },
+          {
+            "K": -2.457225335933342,
+            "below": [
+              3,
+              1
+            ],
+            "above": [
+              2,
+              2
+            ]
+          },
+          {
+            "K": 2.457225335933342,
+            "below": [
+              2,
+              2
+            ],
+            "above": [
+              1,
+              3
+            ]
+          },
+          {
+            "K": 6.363302012725547,
+            "below": [
+              1,
+              3
+            ],
+            "above": [
+              0,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "N": 5,
+        "x": 16,
+        "exact": [
+          {
+            "K": -5.4083430533465995,
+            "below": [
+              4,
+              0
+            ],
+            "above": [
+              3,
+              1
+            ]
+          },
+          {
+            "K": -2.0480608363661617,
+            "below": [
+              3,
+              1
+            ],
+            "above": [
+              2,
+              2
+            ]
+          },
+          {
+            "K": 2.048060836366158,
+            "below": [
+              2,
+              2
+            ],
+            "above": [
+              1,
+              3
+            ]
+          },
+          {
+            "K": 5.408343053346603,
+            "below": [
+              1,
+              3
+            ],
+            "above": [
+              0,
+              4
+            ]
+          }
+        ],
+        "UHF": [
+          {
+            "K": -5.406415257730563,
+            "below": [
+              4,
+              0
+            ],
+            "above": [
+              3,
+              1
+            ]
+          },
+          {
+            "K": -2.0480133077005114,
+            "below": [
+              3,
+              1
+            ],
+            "above": [
+              2,
+              2
+            ]
+          },
+          {
+            "K": 2.0480133077005114,
+            "below": [
+              2,
+              2
+            ],
+            "above": [
+              1,
+              3
+            ]
+          },
+          {
+            "K": 5.406415257730563,
+            "below": [
+              1,
+              3
+            ],
+            "above": [
+              0,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "N": 6,
+        "x": 16,
+        "exact": [
+          {
+            "K": -7.073791165364451,
+            "below": [
+              6,
+              0
+            ],
+            "above": [
+              5,
+              1
+            ]
+          },
+          {
+            "K": -4.9289258493443135,
+            "below": [
+              5,
+              1
+            ],
+            "above": [
+              4,
+              2
+            ]
+          },
+          {
+            "K": -1.7851584931590665,
+            "below": [
+              4,
+              2
+            ],
+            "above": [
+              3,
+              3
+            ]
+          },
+          {
+            "K": 1.7851584931590736,
+            "below": [
+              3,
+              3
+            ],
+            "above": [
+              2,
+              4
+            ]
+          },
+          {
+            "K": 4.928925849344306,
+            "below": [
+              2,
+              4
+            ],
+            "above": [
+              1,
+              5
+            ]
+          },
+          {
+            "K": 7.073791165364451,
+            "below": [
+              1,
+              5
+            ],
+            "above": [
+              0,
+              6
+            ]
+          }
+        ],
+        "UHF": [
+          {
+            "K": -7.069676284515037,
+            "below": [
+              6,
+              0
+            ],
+            "above": [
+              5,
+              1
+            ]
+          },
+          {
+            "K": -4.929728376104174,
+            "below": [
+              5,
+              1
+            ],
+            "above": [
+              4,
+              2
+            ]
+          },
+          {
+            "K": -1.7851847535998466,
+            "below": [
+              4,
+              2
+            ],
+            "above": [
+              3,
+              3
+            ]
+          },
+          {
+            "K": 1.7851847535998466,
+            "below": [
+              3,
+              3
+            ],
+            "above": [
+              2,
+              4
+            ]
+          },
+          {
+            "K": 4.929728376104174,
+            "below": [
+              2,
+              4
+            ],
+            "above": [
+              1,
+              5
+            ]
+          },
+          {
+            "K": 7.069676284515037,
+            "below": [
+              1,
+              5
+            ],
+            "above": [
+              0,
+              6
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

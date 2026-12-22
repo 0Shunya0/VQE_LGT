@@ -1,0 +1,435 @@
+{
+  "meta": {
+    "script": "scripts/phase0_foundations.py",
+    "git_commit": "2d8bf82204c2e83ee97eb1647706c407ebb67f72",
+    "code_sha256": "111d1331b644b736469de6df596ae15f880b99c474f434785a510de30cf9281b",
+    "python": "3.13.12",
+    "platform": "Linux",
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "physics-tenpy": "1.1.1",
+      "ffsim": "0.0.87",
+      "qiskit": "2.6.3",
+      "qiskit-aer": "0.18.4"
+    },
+    "conventions": [
+      "Site origin n=0 (zero background on the first site). Energies at odd N and K != 0 depend on this choice; odd N at K=0 and all even-N neutral energies do not.",
+      "Lattice mass m_lat = 0 corresponds to continuum m/g = 1/(4 sqrt(x)) for N_f = 2, from m_lat = m - N_f g^2 a/8 (Dempsey et al., PRR 4, 043133)."
+    ],
+    "parameters": {
+      "x": 16.0,
+      "F": 2,
+      "mass": 0.0
+    },
+    "seeds": null,
+    "uncertainty": "none: exact dense diagonalization / counting"
+  },
+  "data": {
+    "table1": [
+      {
+        "N": 2,
+        "K": -14.0,
+        "E0_neutral": -223.0,
+        "sectors_neutral": [
+          [
+            2,
+            0
+          ]
+        ],
+        "E0_published": -223.0,
+        "diff_from_published": 0.0,
+        "E_global": -237.5701586799882,
+        "sectors_global": [
+          [
+            2,
+            1
+          ]
+        ],
+        "Q_global": [
+          1
+        ],
+        "gap_to_global": 14.570158679988197
+      },
+      {
+        "N": 2,
+        "K": 0.0,
+        "E0_neutral": -30.56442213045093,
+        "sectors_neutral": [
+          [
+            1,
+            1
+          ]
+        ],
+        "E0_published": -30.7,
+        "diff_from_published": 0.13557786954907058,
+        "E_global": -30.56442213045093,
+        "sectors_global": [
+          [
+            1,
+            1
+          ]
+        ],
+        "Q_global": [
+          0
+        ],
+        "gap_to_global": 0.0
+      },
+      {
+        "N": 2,
+        "K": 10.0,
+        "E0_neutral": 1.0,
+        "sectors_neutral": [
+          [
+            0,
+            2
+          ]
+        ],
+        "E0_published": 1.0,
+        "diff_from_published": 0.0,
+        "E_global": -15.507810593582121,
+        "sectors_global": [
+          [
+            0,
+            1
+          ]
+        ],
+        "Q_global": [
+          -1
+        ],
+        "gap_to_global": 16.50781059358212
+      }
+    ],
+    "table2": [
+      {
+        "N": 2,
+        "K": 0.0,
+        "Lg": 0.5,
+        "neutral_dim": 6,
+        "E0": -30.56442213045093,
+        "E0_per_site": -15.282211065225464,
+        "sectors": [
+          [
+            1,
+            1
+          ]
+        ],
+        "degeneracy": 1,
+        "gap_neutral": 31.56442213045093,
+        "entropy_nats": 1.382515729100705,
+        "entropy_cut_sites": 1,
+        "E_global": -30.56442213045093,
+        "sectors_global": [
+          [
+            1,
+            1
+          ]
+        ],
+        "v1_E0": -30.564422130450872,
+        "v1_dim": 6,
+        "v1_Q_tot": 0,
+        "v1_entropy_nats": 1.383
+      },
+      {
+        "N": 3,
+        "K": 0.0,
+        "Lg": 0.75,
+        "neutral_dim": 15,
+        "E0": -44.03504848331927,
+        "E0_per_site": -14.678349494439757,
+        "sectors": [
+          [
+            1,
+            1
+          ]
+        ],
+        "degeneracy": 1,
+        "gap_neutral": 22.902107887806714,
+        "entropy_nats": 1.1063850688246653,
+        "entropy_cut_sites": 1,
+        "E_global": -44.03504848331927,
+        "sectors_global": [
+          [
+            1,
+            1
+          ]
+        ],
+        "v1_E0": -43.56603968487643,
+        "v1_dim": 20,
+        "v1_Q_tot": 1,
+        "v1_entropy_nats": 1.071
+      },
+      {
+        "N": 4,
+        "K": 0.0,
+        "Lg": 1.0,
+        "neutral_dim": 70,
+        "E0": -68.57642465813765,
+        "E0_per_site": -17.144106164534413,
+        "sectors": [
+          [
+            2,
+            2
+          ]
+        ],
+        "degeneracy": 1,
+        "gap_neutral": 19.65830496135667,
+        "entropy_nats": 0.804168271450151,
+        "entropy_cut_sites": 2,
+        "E_global": -68.57642465813765,
+        "sectors_global": [
+          [
+            2,
+            2
+          ]
+        ],
+        "v1_E0": -68.5764246581377,
+        "v1_dim": 70,
+        "v1_Q_tot": 0,
+        "v1_entropy_nats": 0.804
+      },
+      {
+        "N": 5,
+        "K": 0.0,
+        "Lg": 1.25,
+        "neutral_dim": 210,
+        "E0": -84.86855422077248,
+        "E0_per_site": -16.973710844154496,
+        "sectors": [
+          [
+            2,
+            2
+          ]
+        ],
+        "degeneracy": 1,
+        "gap_neutral": 16.384486690929265,
+        "entropy_nats": 1.0532406673305335,
+        "entropy_cut_sites": 2,
+        "E_global": -84.86855422077248,
+        "sectors_global": [
+          [
+            2,
+            2
+          ]
+        ],
+        "v1_E0": -84.08948474445141,
+        "v1_dim": 252,
+        "v1_Q_tot": 1,
+        "v1_entropy_nats": 1.001
+      },
+      {
+        "N": 6,
+        "K": 0.0,
+        "Lg": 1.5,
+        "neutral_dim": 924,
+        "E0": -107.30300406294265,
+        "E0_per_site": -17.883834010490443,
+        "sectors": [
+          [
+            3,
+            3
+          ]
+        ],
+        "degeneracy": 1,
+        "gap_neutral": 14.281267945272532,
+        "entropy_nats": 1.405613939684638,
+        "entropy_cut_sites": 3,
+        "E_global": -107.30300406294265,
+        "sectors_global": [
+          [
+            3,
+            3
+          ]
+        ],
+        "v1_E0": -107.30300406294266,
+        "v1_dim": 924,
+        "v1_Q_tot": 0,
+        "v1_entropy_nats": 1.406
+      }
+    ],
+    "neutral_dimensions": [
+      {
+        "N": 2,
+        "filling": 2,
+        "counted": 6,
+        "formula": 6,
+        "half_filling_dim": 6,
+        "sectors": {
+          "0,2": 1,
+          "1,1": 4,
+          "2,0": 1
+        }
+      },
+      {
+        "N": 3,
+        "filling": 2,
+        "counted": 15,
+        "formula": 15,
+        "half_filling_dim": 20,
+        "sectors": {
+          "0,2": 3,
+          "1,1": 9,
+          "2,0": 3
+        }
+      },
+      {
+        "N": 4,
+        "filling": 4,
+        "counted": 70,
+        "formula": 70,
+        "half_filling_dim": 70,
+        "sectors": {
+          "0,4": 1,
+          "1,3": 16,
+          "2,2": 36,
+          "3,1": 16,
+          "4,0": 1
+        }
+      },
+      {
+        "N": 5,
+        "filling": 4,
+        "counted": 210,
+        "formula": 210,
+        "half_filling_dim": 252,
+        "sectors": {
+          "0,4": 5,
+          "1,3": 50,
+          "2,2": 100,
+          "3,1": 50,
+          "4,0": 5
+        }
+      },
+      {
+        "N": 6,
+        "filling": 6,
+        "counted": 924,
+        "formula": 924,
+        "half_filling_dim": 924,
+        "sectors": {
+          "0,6": 1,
+          "1,5": 36,
+          "2,4": 225,
+          "3,3": 400,
+          "4,2": 225,
+          "5,1": 36,
+          "6,0": 1
+        }
+      },
+      {
+        "N": 7,
+        "filling": 6,
+        "counted": 3003,
+        "formula": 3003,
+        "half_filling_dim": 3432,
+        "sectors": {
+          "0,6": 7,
+          "1,5": 147,
+          "2,4": 735,
+          "3,3": 1225,
+          "4,2": 735,
+          "5,1": 147,
+          "6,0": 7
+        }
+      },
+      {
+        "N": 8,
+        "filling": 8,
+        "counted": 12870,
+        "formula": 12870,
+        "half_filling_dim": 12870,
+        "sectors": {
+          "0,8": 1,
+          "1,7": 64,
+          "2,6": 784,
+          "3,5": 3136,
+          "4,4": 4900,
+          "5,3": 3136,
+          "6,2": 784,
+          "7,1": 64,
+          "8,0": 1
+        }
+      },
+      {
+        "N": 9,
+        "filling": 8,
+        "counted": 43758,
+        "formula": 43758,
+        "half_filling_dim": 48620,
+        "sectors": {
+          "0,8": 9,
+          "1,7": 324,
+          "2,6": 3024,
+          "3,5": 10584,
+          "4,4": 15876,
+          "5,3": 10584,
+          "6,2": 3024,
+          "7,1": 324,
+          "8,0": 9
+        }
+      },
+      {
+        "N": 10,
+        "filling": 10,
+        "counted": 184756,
+        "formula": 184756,
+        "half_filling_dim": 184756,
+        "sectors": {
+          "0,10": 1,
+          "1,9": 100,
+          "2,8": 2025,
+          "3,7": 14400,
+          "4,6": 44100,
+          "5,5": 63504,
+          "6,4": 44100,
+          "7,3": 14400,
+          "8,2": 2025,
+          "9,1": 100,
+          "10,0": 1
+        }
+      },
+      {
+        "N": 11,
+        "filling": 10,
+        "counted": 646646,
+        "formula": 646646,
+        "half_filling_dim": 705432,
+        "sectors": {
+          "0,10": 11,
+          "1,9": 605,
+          "2,8": 9075,
+          "3,7": 54450,
+          "4,6": 152460,
+          "5,5": 213444,
+          "6,4": 152460,
+          "7,3": 54450,
+          "8,2": 9075,
+          "9,1": 605,
+          "10,0": 11
+        }
+      },
+      {
+        "N": 12,
+        "filling": 12,
+        "counted": 2704156,
+        "formula": 2704156,
+        "half_filling_dim": 2704156,
+        "sectors": {
+          "0,12": 1,
+          "1,11": 144,
+          "2,10": 4356,
+          "3,9": 48400,
+          "4,8": 245025,
+          "5,7": 627264,
+          "6,6": 853776,
+          "7,5": 627264,
+          "8,4": 245025,
+          "9,3": 48400,
+          "10,2": 4356,
+          "11,1": 144,
+          "12,0": 1
+        }
+      }
+    ]
+  }
+}

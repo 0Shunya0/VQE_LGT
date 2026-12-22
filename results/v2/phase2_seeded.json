@@ -1,0 +1,385 @@
+{
+  "meta": {
+    "script": "scripts/phase2_v1.py",
+    "git_commit": "2d8bf82204c2e83ee97eb1647706c407ebb67f72",
+    "code_sha256": "83a6d09b563505f3a2a4c6ec82ae3e516c7c06aaf5304c9d0d5d7b94d6a75cbe",
+    "python": "3.13.12",
+    "platform": "Linux",
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "physics-tenpy": "1.1.1",
+      "ffsim": "0.0.87",
+      "qiskit": "2.6.3",
+      "qiskit-aer": "0.18.4"
+    },
+    "conventions": [
+      "Site origin n=0 (zero background on the first site). Energies at odd N and K != 0 depend on this choice; odd N at K=0 and all even-N neutral energies do not.",
+      "Lattice mass m_lat = 0 corresponds to continuum m/g = 1/(4 sqrt(x)) for N_f = 2, from m_lat = m - N_f g^2 a/8 (Dempsey et al., PRR 4, 043133)."
+    ],
+    "parameters": {
+      "x": 16.0,
+      "K": 0.0,
+      "transpile_seed": 7,
+      "basis_gates": [
+        "cx",
+        "rz",
+        "sx",
+        "x"
+      ],
+      "optimization_level": 3
+    },
+    "seeds": {
+      "numpy": 20261218,
+      "transpiler": 7
+    },
+    "uncertainty": "none: exact constructions"
+  },
+  "data": [
+    {
+      "N": 2,
+      "M": 2,
+      "sector": [
+        1,
+        1
+      ],
+      "E_UHF": -30.56055218702107,
+      "E_ffsim_UHF": -30.560552187021077,
+      "ffsim_minus_UHF": -7.105427357601002e-15,
+      "rdm_ffsim_minus_UHF": 3.3306690738754696e-16,
+      "E_GHF": -30.56055218702108,
+      "E_ffsim_GHF": -30.56055218702108,
+      "ffsim_minus_GHF": 0.0,
+      "compiled_UHF": {
+        "all_to_all": {
+          "cx": 4,
+          "depth": 11,
+          "overlap_with_reference": 1.0
+        },
+        "line": {
+          "cx": 4,
+          "depth": 11,
+          "overlap_with_reference": 0.9999999999999999
+        }
+      },
+      "compiled_GHF": {
+        "all_to_all": {
+          "cx": 6,
+          "depth": 20,
+          "overlap_with_reference": 0.9999999999999998
+        },
+        "line": {
+          "cx": 6,
+          "depth": 20,
+          "overlap_with_reference": 1.0000000000000002
+        }
+      },
+      "params_UHF_real": 2,
+      "params_UHF_complex": 4,
+      "params_GHF_real": 4,
+      "params_GHF_complex": 8,
+      "orbital_vqe_energies": [
+        -30.560552187020996,
+        -30.560552187021052,
+        -30.560552187020804,
+        -30.56055218702107,
+        -30.560552187020985,
+        -30.560552187021045,
+        -30.560552187021038,
+        -30.560552187021067
+      ],
+      "orbital_vqe_fraction_reaching": 1.0,
+      "v1_L_reach_GHF": 2,
+      "v1_params_at_L_reach": 14,
+      "v1_compiled_at_L_reach": {
+        "all_to_all": {
+          "cx": 12,
+          "depth": 47,
+          "overlap_with_reference": 1.0
+        },
+        "line": {
+          "cx": 12,
+          "depth": 47,
+          "overlap_with_reference": 0.9999999999999996
+        }
+      },
+      "v1_cx_formula_at_L_reach": 12
+    },
+    {
+      "N": 3,
+      "M": 2,
+      "sector": [
+        1,
+        1
+      ],
+      "E_UHF": -44.02941503116128,
+      "E_ffsim_UHF": -44.02941503116124,
+      "ffsim_minus_UHF": 3.552713678800501e-14,
+      "rdm_ffsim_minus_UHF": 2.7755575615628914e-16,
+      "E_GHF": -44.02941503116128,
+      "E_ffsim_GHF": -44.029415031161335,
+      "ffsim_minus_GHF": -5.684341886080802e-14,
+      "compiled_UHF": {
+        "all_to_all": {
+          "cx": 8,
+          "depth": 20,
+          "overlap_with_reference": 1.0000000000000002
+        },
+        "line": {
+          "cx": 8,
+          "depth": 20,
+          "overlap_with_reference": 1.0
+        }
+      },
+      "compiled_GHF": {
+        "all_to_all": {
+          "cx": 12,
+          "depth": 38,
+          "overlap_with_reference": 1.0000000000000009
+        },
+        "line": {
+          "cx": 12,
+          "depth": 38,
+          "overlap_with_reference": 1.0000000000000009
+        }
+      },
+      "params_UHF_real": 4,
+      "params_UHF_complex": 8,
+      "params_GHF_real": 8,
+      "params_GHF_complex": 16,
+      "orbital_vqe_energies": [
+        -44.02941503116046,
+        -44.02941503116002,
+        -44.029415031160944,
+        -44.029415031160426,
+        -44.02941503116109,
+        -44.029415031161186,
+        -44.02941503116101,
+        -44.02941503116101
+      ],
+      "orbital_vqe_fraction_reaching": 1.0,
+      "v1_L_reach_GHF": 2,
+      "v1_params_at_L_reach": 22,
+      "v1_compiled_at_L_reach": {
+        "all_to_all": {
+          "cx": 20,
+          "depth": 65,
+          "overlap_with_reference": 1.0000000000000004
+        },
+        "line": {
+          "cx": 20,
+          "depth": 65,
+          "overlap_with_reference": 1.0000000000000004
+        }
+      },
+      "v1_cx_formula_at_L_reach": 20
+    },
+    {
+      "N": 4,
+      "M": 4,
+      "sector": [
+        2,
+        2
+      ],
+      "E_UHF": -68.56421878927111,
+      "E_ffsim_UHF": -68.56421878927101,
+      "ffsim_minus_UHF": 9.947598300641403e-14,
+      "rdm_ffsim_minus_UHF": 9.992007221626409e-16,
+      "E_GHF": -68.56421878927111,
+      "E_ffsim_GHF": -68.56421878927127,
+      "ffsim_minus_GHF": -1.5631940186722204e-13,
+      "compiled_UHF": {
+        "all_to_all": {
+          "cx": 16,
+          "depth": 29,
+          "overlap_with_reference": 0.9999999999999997
+        },
+        "line": {
+          "cx": 16,
+          "depth": 29,
+          "overlap_with_reference": 0.9999999999999997
+        }
+      },
+      "compiled_GHF": {
+        "all_to_all": {
+          "cx": 26,
+          "depth": 55,
+          "overlap_with_reference": 1.0000000000000018
+        },
+        "line": {
+          "cx": 26,
+          "depth": 55,
+          "overlap_with_reference": 1.0000000000000018
+        }
+      },
+      "params_UHF_real": 8,
+      "params_UHF_complex": 16,
+      "params_GHF_real": 16,
+      "params_GHF_complex": 32,
+      "orbital_vqe_energies": [
+        -68.5642187892685,
+        -68.56421878927073,
+        -68.564218789269,
+        -68.56421878927053,
+        -68.56421878927013,
+        -68.56421878927078,
+        -68.56421878926737,
+        -68.56421878926957
+      ],
+      "orbital_vqe_fraction_reaching": 1.0,
+      "v1_L_reach_GHF": 4,
+      "v1_params_at_L_reach": 60,
+      "v1_compiled_at_L_reach": {
+        "all_to_all": {
+          "cx": 56,
+          "depth": 119,
+          "overlap_with_reference": 1.0000000000000004
+        },
+        "line": {
+          "cx": 56,
+          "depth": 119,
+          "overlap_with_reference": 1.0000000000000002
+        }
+      },
+      "v1_cx_formula_at_L_reach": 56
+    },
+    {
+      "N": 5,
+      "M": 4,
+      "sector": [
+        2,
+        2
+      ],
+      "E_UHF": -84.85275162651902,
+      "E_ffsim_UHF": -84.85275162651926,
+      "ffsim_minus_UHF": -2.4158453015843406e-13,
+      "rdm_ffsim_minus_UHF": 1.5543122344752192e-15,
+      "E_GHF": -84.85275162651904,
+      "E_ffsim_GHF": -84.85275162651912,
+      "ffsim_minus_GHF": -8.526512829121202e-14,
+      "compiled_UHF": {
+        "all_to_all": {
+          "cx": 24,
+          "depth": 38,
+          "overlap_with_reference": 1.0000000000000013
+        },
+        "line": {
+          "cx": 24,
+          "depth": 38,
+          "overlap_with_reference": 1.000000000000001
+        }
+      },
+      "compiled_GHF": {
+        "all_to_all": {
+          "cx": 38,
+          "depth": 65,
+          "overlap_with_reference": 1.0000000000000007
+        },
+        "line": {
+          "cx": 38,
+          "depth": 65,
+          "overlap_with_reference": 1.0000000000000007
+        }
+      },
+      "params_UHF_real": 12,
+      "params_UHF_complex": 24,
+      "params_GHF_real": 24,
+      "params_GHF_complex": 48,
+      "orbital_vqe_energies": [
+        -84.85275162651665,
+        -84.85275162651706,
+        -84.8527516265138,
+        -84.85275162651821,
+        -84.85275162651678,
+        -84.85275162650649,
+        -84.85275162650971,
+        -84.85275162651514
+      ],
+      "orbital_vqe_fraction_reaching": 1.0,
+      "v1_L_reach_GHF": 4,
+      "v1_params_at_L_reach": 76,
+      "v1_compiled_at_L_reach": {
+        "all_to_all": {
+          "cx": 72,
+          "depth": 137,
+          "overlap_with_reference": 0.9999999999999998
+        },
+        "line": {
+          "cx": 72,
+          "depth": 137,
+          "overlap_with_reference": 0.9999999999999999
+        }
+      },
+      "v1_cx_formula_at_L_reach": 72
+    },
+    {
+      "N": 6,
+      "M": 6,
+      "sector": [
+        3,
+        3
+      ],
+      "E_UHF": -107.2767153137525,
+      "E_ffsim_UHF": -107.27671531375245,
+      "ffsim_minus_UHF": 5.684341886080802e-14,
+      "rdm_ffsim_minus_UHF": 9.992007221626409e-16,
+      "E_GHF": -107.27671531375248,
+      "E_ffsim_GHF": -107.27671531375277,
+      "ffsim_minus_GHF": -2.984279490192421e-13,
+      "compiled_UHF": {
+        "all_to_all": {
+          "cx": 36,
+          "depth": 47,
+          "overlap_with_reference": 1.0000000000000007
+        },
+        "line": {
+          "cx": 36,
+          "depth": 47,
+          "overlap_with_reference": 1.0000000000000007
+        }
+      },
+      "compiled_GHF": {
+        "all_to_all": {
+          "cx": 60,
+          "depth": 91,
+          "overlap_with_reference": 1.0000000000000016
+        },
+        "line": {
+          "cx": 60,
+          "depth": 91,
+          "overlap_with_reference": 1.0000000000000022
+        }
+      },
+      "params_UHF_real": 18,
+      "params_UHF_complex": 36,
+      "params_GHF_real": 36,
+      "params_GHF_complex": 72,
+      "orbital_vqe_energies": [
+        -107.27671531374108,
+        -107.27671531374497,
+        -107.27671531374216,
+        -107.27671531374904,
+        -107.27671531372815,
+        -107.27671531367872,
+        -107.27671531373574,
+        -107.27671531323796
+      ],
+      "orbital_vqe_fraction_reaching": 1.0,
+      "v1_L_reach_GHF": 6,
+      "v1_params_at_L_reach": 138,
+      "v1_compiled_at_L_reach": {
+        "all_to_all": {
+          "cx": 132,
+          "depth": 192,
+          "overlap_with_reference": 0.9999999999999982
+        },
+        "line": {
+          "cx": 132,
+          "depth": 192,
+          "overlap_with_reference": 0.9999999999999984
+        }
+      },
+      "v1_cx_formula_at_L_reach": 132
+    }
+  ]
+}

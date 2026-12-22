@@ -1,0 +1,215 @@
+{
+  "meta": {
+    "script": "scripts/phase2_v1.py",
+    "git_commit": "2d8bf82204c2e83ee97eb1647706c407ebb67f72",
+    "code_sha256": "83a6d09b563505f3a2a4c6ec82ae3e516c7c06aaf5304c9d0d5d7b94d6a75cbe",
+    "python": "3.13.12",
+    "platform": "Linux",
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "physics-tenpy": "1.1.1",
+      "ffsim": "0.0.87",
+      "qiskit": "2.6.3",
+      "qiskit-aer": "0.18.4"
+    },
+    "conventions": [
+      "Site origin n=0 (zero background on the first site). Energies at odd N and K != 0 depend on this choice; odd N at K=0 and all even-N neutral energies do not.",
+      "Lattice mass m_lat = 0 corresponds to continuum m/g = 1/(4 sqrt(x)) for N_f = 2, from m_lat = m - N_f g^2 a/8 (Dempsey et al., PRR 4, 043133)."
+    ],
+    "parameters": {
+      "note": "real parameter counts; complex orbitals double them"
+    },
+    "seeds": null,
+    "uncertainty": "none: counting"
+  },
+  "data": [
+    {
+      "N": 2,
+      "M": 2,
+      "neutral_dim": 6,
+      "central_dim": 4,
+      "v1_sector_dim": 6,
+      "v1_params_per_layer": 7,
+      "v1_L_min_formula": 1,
+      "v1_params_at_L_min": 7,
+      "slater_params_per_flavor": [
+        1,
+        1
+      ],
+      "UHF_params_real": 2,
+      "GHF_params_real": 4,
+      "v1_L_reach_GHF": 2
+    },
+    {
+      "N": 3,
+      "M": 2,
+      "neutral_dim": 15,
+      "central_dim": 9,
+      "v1_sector_dim": 20,
+      "v1_params_per_layer": 11,
+      "v1_L_min_formula": 2,
+      "v1_params_at_L_min": 22,
+      "slater_params_per_flavor": [
+        2,
+        2
+      ],
+      "UHF_params_real": 4,
+      "GHF_params_real": 8,
+      "v1_L_reach_GHF": 2
+    },
+    {
+      "N": 4,
+      "M": 4,
+      "neutral_dim": 70,
+      "central_dim": 36,
+      "v1_sector_dim": 70,
+      "v1_params_per_layer": 15,
+      "v1_L_min_formula": 5,
+      "v1_params_at_L_min": 75,
+      "slater_params_per_flavor": [
+        4,
+        4
+      ],
+      "UHF_params_real": 8,
+      "GHF_params_real": 16,
+      "v1_L_reach_GHF": 4
+    },
+    {
+      "N": 5,
+      "M": 4,
+      "neutral_dim": 210,
+      "central_dim": 100,
+      "v1_sector_dim": 252,
+      "v1_params_per_layer": 19,
+      "v1_L_min_formula": 14,
+      "v1_params_at_L_min": 266,
+      "slater_params_per_flavor": [
+        6,
+        6
+      ],
+      "UHF_params_real": 12,
+      "GHF_params_real": 24,
+      "v1_L_reach_GHF": 4
+    },
+    {
+      "N": 6,
+      "M": 6,
+      "neutral_dim": 924,
+      "central_dim": 400,
+      "v1_sector_dim": 924,
+      "v1_params_per_layer": 23,
+      "v1_L_min_formula": 41,
+      "v1_params_at_L_min": 943,
+      "slater_params_per_flavor": [
+        9,
+        9
+      ],
+      "UHF_params_real": 18,
+      "GHF_params_real": 36,
+      "v1_L_reach_GHF": 6
+    },
+    {
+      "N": 7,
+      "M": 6,
+      "neutral_dim": 3003,
+      "central_dim": 1225,
+      "v1_sector_dim": 3432,
+      "v1_params_per_layer": 27,
+      "v1_L_min_formula": 128,
+      "v1_params_at_L_min": 3456,
+      "slater_params_per_flavor": [
+        12,
+        12
+      ],
+      "UHF_params_real": 24,
+      "GHF_params_real": 48,
+      "v1_L_reach_GHF": null
+    },
+    {
+      "N": 8,
+      "M": 8,
+      "neutral_dim": 12870,
+      "central_dim": 4900,
+      "v1_sector_dim": 12870,
+      "v1_params_per_layer": 31,
+      "v1_L_min_formula": 416,
+      "v1_params_at_L_min": 12896,
+      "slater_params_per_flavor": [
+        16,
+        16
+      ],
+      "UHF_params_real": 32,
+      "GHF_params_real": 64,
+      "v1_L_reach_GHF": null
+    },
+    {
+      "N": 9,
+      "M": 8,
+      "neutral_dim": 43758,
+      "central_dim": 15876,
+      "v1_sector_dim": 48620,
+      "v1_params_per_layer": 35,
+      "v1_L_min_formula": 1390,
+      "v1_params_at_L_min": 48650,
+      "slater_params_per_flavor": [
+        20,
+        20
+      ],
+      "UHF_params_real": 40,
+      "GHF_params_real": 80,
+      "v1_L_reach_GHF": null
+    },
+    {
+      "N": 10,
+      "M": 10,
+      "neutral_dim": 184756,
+      "central_dim": 63504,
+      "v1_sector_dim": 184756,
+      "v1_params_per_layer": 39,
+      "v1_L_min_formula": 4738,
+      "v1_params_at_L_min": 184782,
+      "slater_params_per_flavor": [
+        25,
+        25
+      ],
+      "UHF_params_real": 50,
+      "GHF_params_real": 100,
+      "v1_L_reach_GHF": null
+    },
+    {
+      "N": 11,
+      "M": 10,
+      "neutral_dim": 646646,
+      "central_dim": 213444,
+      "v1_sector_dim": 705432,
+      "v1_params_per_layer": 43,
+      "v1_L_min_formula": 16406,
+      "v1_params_at_L_min": 705458,
+      "slater_params_per_flavor": [
+        30,
+        30
+      ],
+      "UHF_params_real": 60,
+      "GHF_params_real": 120,
+      "v1_L_reach_GHF": null
+    },
+    {
+      "N": 12,
+      "M": 12,
+      "neutral_dim": 2704156,
+      "central_dim": 853776,
+      "v1_sector_dim": 2704156,
+      "v1_params_per_layer": 47,
+      "v1_L_min_formula": 57536,
+      "v1_params_at_L_min": 2704192,
+      "slater_params_per_flavor": [
+        36,
+        36
+      ],
+      "UHF_params_real": 72,
+      "GHF_params_real": 144,
+      "v1_L_reach_GHF": null
+    }
+  ]
+}

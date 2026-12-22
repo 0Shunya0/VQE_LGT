@@ -1,0 +1,70 @@
+# v2 environment (Phases 1+): Linux / WSL Ubuntu, Python 3.13.12.
+# The v1 code keeps using requirements.txt.
+#   python -m venv ~/envs/schwinger-v2 && . ~/envs/schwinger-v2/bin/activate
+#   pip install -r requirements-v2.txt
+
+# direct dependencies
+numpy==2.5.5
+scipy==1.18.1
+pandas==3.1.2
+matplotlib==3.11.2
+pytest==9.2.0
+pylatexenc==2.11
+ffsim==0.0.87
+physics-tenpy==1.1.1
+qiskit==2.6.3
+qiskit-aer==0.18.4
+qiskit-ibm-runtime==0.52.1
+qiskit-fermions==0.4.2
+
+# everything they pulled in
+annotated-types==0.8.0
+antlr4_python3_runtime==4.13.2
+certifi==2026.11.20
+cffi==2.1.1
+charset_normalizer==3.5.3
+contourpy==1.4.0
+cryptography==51.0.1
+cycler==0.12.1
+dill==0.4.1
+fonttools==4.69.1
+h5py==3.16.0
+ibm-platform-services==0.77.2
+ibm-quantum-schemas==0.13.20261016
+ibm_cloud_sdk_core==3.28.3
+idna==3.22
+iniconfig==2.3.1
+jax==0.12.1
+jaxlib==0.12.1
+kiwisolver==1.5.1
+ml_dtypes==0.7.0
+openqasm3==1.0.2
+opt-einsum==3.4.0
+orjson==3.13.0
+packaging==26.4
+pillow==13.0.0
+pluggy==1.7.0
+psutil==7.2.2
+pybase64==1.5.3
+pycparser==3.12
+pydantic==2.14.4
+pydantic-core==2.50.5
+pygments==2.21.0
+PyJWT==2.15.1
+pyparsing==3.3.4
+pyscf==2.15.0
+pyspnego==0.13.0
+python-dateutil==3.0.0
+qiskit-mitigation==0.1.1
+qiskit_qasm3_import==0.6.0
+requests==2.34.2
+requests-ntlm==1.3.0
+rustworkx==0.18.1
+samplomatic==0.21.0
+setuptools==84.2.1
+six==1.17.0
+stevedore==5.10.0
+typing-extensions==4.16.0
+typing-inspection==0.4.5
+tzdata==2026.6
+urllib3==2.8.1
