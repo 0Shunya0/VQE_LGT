@@ -105,7 +105,17 @@ Environment (Linux or WSL, Python 3.13): `pip install -r requirements-v2.txt`.
 | `python scripts/phase3_lucj.py` | `results/v2/phase3_lucj.json`, `phase3_lucj_params.npz`: LUCJ on the UHF seed, N = 2..12 |
 | `python scripts/phase3_analysis.py` (after the two above and `phase2_analysis.py`) | `results/v2/phase3_summary.json`: K_c(L), thresholds, costs |
 | `python scripts/phase3_figures.py` | `results/v2/figures/phase3_kc`, `phase3_cost` |
-| `python -m pytest tests/test_foundations.py tests/test_phase1.py tests/test_phase2.py tests/test_phase3.py` | v2 tests |
+| `python scripts/phase4_gates.py` | `results/v2/phase4_gates.json`: heavy-hex correction (three LUCJ patterns on a heavy-hex map), HW / v1 CX counts, the matched-depth table |
+| `python scripts/phase4_gradvar.py` | `results/v2/phase4_gradvar.json`: gradient variance, N = 2..8, raw and normalized, exp vs power-law fits |
+| `python scripts/phase4_dla.py` (after `phase4_gradvar.py`) | `results/v2/phase4_dla.json`: DLA dimensions, N = 2..4, compared with the gradient variance |
+| `python scripts/phase4_ansatz.py` (after `phase4_gates.py`) | `results/v2/phase4_ansatz.json`: 50-restart distributions, HW / v1 / LUCJ local / LUCJ heavy-hex |
+| `python scripts/phase4_penalty.py` (after `phase4_gates.py`) | `results/v2/phase4_penalty.json`: exact penalty threshold table and the HW lambda sweep |
+| `python scripts/phase5_circuits.py` | `results/v2/phase5_circuits.json`, `phase5_params.npz`, `phase5_circuits/*.qpy`: noise-study circuits, transpiled to FakeNighthawk / FakeMarrakesh |
+| `python scripts/phase5_noise.py` (after `phase5_circuits.py`) | `results/v2/phase5_noise.json`, `phase5_distributions.npz`: exact noisy distributions per model, variant, scale |
+| `python scripts/phase5_inloop.py` (after `phase5_circuits.py`) | `results/v2/phase5_inloop.json`: one in-loop noisy optimization (N = 3, x = 16, L = 1) |
+| `python scripts/phase5_analysis.py` (after `phase5_noise.py`) | `results/v2/phase5_kc.json`, `phase5_shots.json`, `phase5_qpu.json`: K_c error table, shot budget, QPU estimate |
+| `python scripts/phase45_figures.py` | draft figures `results/v2/figures/phase4_*`, `phase5_*` |
+| `python -m pytest tests/test_foundations.py tests/test_phase1.py tests/test_phase2.py tests/test_phase3.py tests/test_phase4.py tests/test_phase5.py` | v2 tests |
 
 Phase 3 (`schwinger/lucj.py`): the spin-unbalanced LUCJ operator of ffsim (flavor 0 =
 alpha) on the UHF determinant, with an exact adjoint gradient. `phase3_lucj.py` takes

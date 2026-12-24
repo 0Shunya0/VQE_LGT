@@ -1,0 +1,263 @@
+{
+  "meta": {
+    "script": "scripts/phase4_dla.py",
+    "git_commit": "766fead63f8d7e852c85a2b43960a77d0817133a",
+    "code_sha256": "fde4fd27d4d378b987edc81c249ed091a4e1c7841ca05a704c9b2d920eb08a93",
+    "python": "3.13.12",
+    "platform": "Linux",
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "physics-tenpy": "1.1.1",
+      "ffsim": "0.0.87",
+      "qiskit": "2.6.3",
+      "qiskit-aer": "0.18.4"
+    },
+    "conventions": [
+      "Site origin n=0 (zero background on the first site). Energies at odd N and K != 0 depend on this choice; odd N at K=0 and all even-N neutral energies do not.",
+      "Lattice mass m_lat = 0 corresponds to continuum m/g = 1/(4 sqrt(x)) for N_f = 2, from m_lat = m - N_f g^2 a/8 (Dempsey et al., PRR 4, 043133)."
+    ],
+    "parameters": {
+      "Ns": [
+        2,
+        3,
+        4
+      ],
+      "spaces": {
+        "hw": "full Fock space (Pauli closure)",
+        "v1": "neutral total-number sector",
+        "lucj": "central flavor sector (M/2, M/2)"
+      },
+      "sector_dims": {
+        "2": {
+          "number": 6,
+          "flavor": 4
+        },
+        "3": {
+          "number": 15,
+          "flavor": 9
+        },
+        "4": {
+          "number": 70,
+          "flavor": 36
+        }
+      },
+      "method": "breadth-first left-normed brackets with the generators; Gram-Schmidt, tol 1e-9; traces removed"
+    },
+    "seeds": null,
+    "uncertainty": "none: exact linear algebra (numerical rank with tolerance 1e-9)"
+  },
+  "data": {
+    "dla": [
+      {
+        "ansatz": "hw",
+        "N": 4,
+        "dla_dim": 65535,
+        "space_dim": 256,
+        "max_dim": 65535,
+        "full_su": true,
+        "n_generators": 107,
+        "seconds": 1.5
+      },
+      {
+        "ansatz": "v1",
+        "N": 4,
+        "dla_dim": 63,
+        "space_dim": 70,
+        "max_dim": 4899,
+        "full_su": false,
+        "n_generators": 15,
+        "seconds": 0.3
+      },
+      {
+        "ansatz": "lucj_local",
+        "N": 4,
+        "dla_dim": 1295,
+        "space_dim": 36,
+        "max_dim": 1295,
+        "full_su": true,
+        "n_generators": 42,
+        "seconds": 20.5
+      },
+      {
+        "ansatz": "lucj_heavyhex",
+        "N": 4,
+        "dla_dim": 1295,
+        "space_dim": 36,
+        "max_dim": 1295,
+        "full_su": true,
+        "n_generators": 39,
+        "seconds": 15.6
+      },
+      {
+        "ansatz": "hw",
+        "N": 3,
+        "dla_dim": 4095,
+        "space_dim": 64,
+        "max_dim": 4095,
+        "full_su": true,
+        "n_generators": 67,
+        "seconds": 0.0
+      },
+      {
+        "ansatz": "v1",
+        "N": 3,
+        "dla_dim": 35,
+        "space_dim": 15,
+        "max_dim": 224,
+        "full_su": false,
+        "n_generators": 11,
+        "seconds": 0.0
+      },
+      {
+        "ansatz": "lucj_local",
+        "N": 3,
+        "dla_dim": 80,
+        "space_dim": 9,
+        "max_dim": 80,
+        "full_su": true,
+        "n_generators": 25,
+        "seconds": 0.0
+      },
+      {
+        "ansatz": "lucj_heavyhex",
+        "N": 3,
+        "dla_dim": 80,
+        "space_dim": 9,
+        "max_dim": 80,
+        "full_su": true,
+        "n_generators": 23,
+        "seconds": 0.0
+      },
+      {
+        "ansatz": "hw",
+        "N": 2,
+        "dla_dim": 255,
+        "space_dim": 16,
+        "max_dim": 255,
+        "full_su": true,
+        "n_generators": 27,
+        "seconds": 0.0
+      },
+      {
+        "ansatz": "v1",
+        "N": 2,
+        "dla_dim": 15,
+        "space_dim": 6,
+        "max_dim": 35,
+        "full_su": false,
+        "n_generators": 7,
+        "seconds": 0.0
+      },
+      {
+        "ansatz": "lucj_local",
+        "N": 2,
+        "dla_dim": 15,
+        "space_dim": 4,
+        "max_dim": 15,
+        "full_su": true,
+        "n_generators": 12,
+        "seconds": 0.0
+      },
+      {
+        "ansatz": "lucj_heavyhex",
+        "N": 2,
+        "dla_dim": 15,
+        "space_dim": 4,
+        "max_dim": 15,
+        "full_su": true,
+        "n_generators": 11,
+        "seconds": 0.0
+      }
+    ],
+    "comparison_with_gradvar": [
+      {
+        "ansatz": "hw",
+        "rows": [
+          {
+            "N": 2,
+            "dla_dim": 255,
+            "inv_dim_ratio": 1.0,
+            "var_ratio_raw": 1.0,
+            "var_ratio_trH2": 1.0,
+            "var_ratio_width2": 1.0
+          },
+          {
+            "N": 3,
+            "dla_dim": 4095,
+            "inv_dim_ratio": 0.06227106227106227,
+            "var_ratio_raw": 0.48503424278806817,
+            "var_ratio_trH2": 0.2418208999929029,
+            "var_ratio_width2": 0.23200650448307833
+          },
+          {
+            "N": 4,
+            "dla_dim": 65535,
+            "inv_dim_ratio": 0.0038910505836575876,
+            "var_ratio_raw": 0.28224175197054885,
+            "var_ratio_trH2": 0.09026884762225656,
+            "var_ratio_width2": 0.056301680317513376
+          }
+        ]
+      },
+      {
+        "ansatz": "v1",
+        "rows": [
+          {
+            "N": 2,
+            "dla_dim": 15,
+            "inv_dim_ratio": 1.0,
+            "var_ratio_raw": 1.0,
+            "var_ratio_trH2": 1.0,
+            "var_ratio_width2": 1.0
+          },
+          {
+            "N": 3,
+            "dla_dim": 35,
+            "inv_dim_ratio": 0.42857142857142855,
+            "var_ratio_raw": 0.787657799867673,
+            "var_ratio_trH2": 0.49371857726914037,
+            "var_ratio_width2": 0.394921207383959
+          },
+          {
+            "N": 4,
+            "dla_dim": 63,
+            "inv_dim_ratio": 0.23809523809523808,
+            "var_ratio_raw": 0.7827945708661304,
+            "var_ratio_trH2": 0.3012733486434965,
+            "var_ratio_width2": 0.1561521262374696
+          }
+        ]
+      },
+      {
+        "ansatz": "lucj_local",
+        "rows": [
+          {
+            "N": 2,
+            "dla_dim": 15,
+            "inv_dim_ratio": 1.0,
+            "var_ratio_raw": 1.0,
+            "var_ratio_trH2": 1.0,
+            "var_ratio_width2": 1.0
+          },
+          {
+            "N": 3,
+            "dla_dim": 80,
+            "inv_dim_ratio": 0.1875,
+            "var_ratio_raw": 0.4680620126531474,
+            "var_ratio_trH2": 0.35161381154139554,
+            "var_ratio_width2": 0.23468010498798
+          },
+          {
+            "N": 4,
+            "dla_dim": 1295,
+            "inv_dim_ratio": 0.011583011583011582,
+            "var_ratio_raw": 0.3868673169592386,
+            "var_ratio_trH2": 0.19127342298287817,
+            "var_ratio_width2": 0.07717242347264718
+          }
+        ]
+      }
+    ]
+  }
+}

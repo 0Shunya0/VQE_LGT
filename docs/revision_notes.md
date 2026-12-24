@@ -67,10 +67,47 @@ with slope 8 <N0> (at x = 16), with or without postselection, so E(0) and <N0> c
   makes every gate nearest-neighbour.
   - `tests/test_phase3.py` keeps the line test as a strict xfail.
   - It proves the obstruction (`test_local_interaction_graph_is_a_ladder`).
-  - It checks with VF2Layout that the local pattern needs no SWAPs on the ladder (heavy-hex / square style), while the
-    full pattern does.
+  - It checks with VF2Layout that the local pattern needs no SWAPs on the ladder, while the full pattern does.
   - CX counts are reported on the line (SWAPs included, as requested), all-to-all, and the ladder.
+- **Correction (2026-12-23): the ladder is square-lattice connectivity, not heavy-hex.** IBM heavy-hex has no
+  4-cycles, so the ladder (which contains a_p - a_p+1 - b_p+1 - b_p) does not embed in it either: the local pattern
+  is SWAP-free only on a square lattice. Earlier wording ("heavy-hex / square style") was wrong; the docstring of
+  `scripts/phase3_gates.py` still carries it, left unedited so that the script still matches the code hash recorded
+  in `phase3_gates.json`.
+  - A third pattern, ffsim's heavy-hex LUCJ, is added in `schwinger/ansatze.py` (`LUCJPairs`, pattern `heavyhex`):
+    same-flavor nearest neighbours as in `local`, inter-flavor pairs (p, p) only for p % 4 == 0. It is kept out of
+    `lucj.py` so the Phase 3 code and its cache hash are unchanged.
+  - `scripts/phase4_gates.py` -> `results/v2/phase4_gates.json`: CX counts of all three patterns on a heavy-hex
+    coupling map (FakeMarrakesh's), the heavyhex pattern also on line, ladder and all-to-all, and SWAP-free checks.
 - **Future work, not done:** transfer of the LUCJ circuits to MPS (DMRG-seeded or MPS-simulated LUCJ at N > 12).
+
+## Phase 4: ansatz comparison, penalty, gradients (run 2026-12-24)
+
+- **Matching.** HW and v1 depths are matched to LUCJ local L = 1 separately on parameter count, line CX and heavy-hex
+  CX. 50 restarts, L-BFGS, cap 2000 iterations. At N = 6 most LUCJ restarts stop at the cap, so their errors are upper
+  bounds.
+- **Error metric.** Relative to |E0|, except where |E0| < 1e-8 (N = 3, x = 1, K_c), where it is absolute
+  (`error_metric` in the JSON).
+- **Signed errors.** HW is not number conserving. A negative HW error at K_c means leakage into Q_tot != 0, not success.
+- **Penalty threshold.** lambda_c = max(0, max_{q != 0} (E0(0) - E0(q)) / q^2) for a penalty lambda Q_tot^2, exact
+  because [H, Q_tot] = 0. It bounds the exact ground state only; an imperfectly optimized HW state can leak above it.
+- **DLA.** LUCJ is computed inside the flavor sector. HW does not conserve charge, so it has no sector to restrict to
+  and its DLA is on the full space.
+
+## Phase 5: noise study (run 2026-12-24, simulation only)
+
+- **Measurement.** 3 circuits per energy (z, even hops, odd hops). Hop pairs are diagonalized by Givens rotations, so
+  N0 and N1 are available from every shot and every circuit can be postselected.
+- **ZNE.** Exponential fit at 1, 3, 5, applied to the kept numerator and the kept weight separately; ratios are formed
+  after extrapolation. The first version extrapolated the postselected ratio and was biased. **It was replaced after
+  its results had been seen**; all quoted numbers are from the second version.
+- **Two stacks.** `ideal` amplifies the noise model directly, which a sampler job cannot do. `sampler` allows only
+  gate folding. Quote `sampler` for anything about hardware feasibility.
+- **Best stack** is the lowest median |K_c error| over x = 16, L >= 1 and the two realistic models. It is chosen on the
+  same cases it is quoted for, and differences between the top entries are not meaningful.
+- **Limits of the models.** Aer idle noise is Markovian, so DD cannot show a benefit. Readout mitigation is a tensored
+  confusion inversion, not the mthree library or TREX.
+- **Not done:** the two-site validation against published hardware data. No published numbers are in the repo.
 
 ## Entries for the Phase 7 old-versus-new list
 
@@ -100,6 +137,17 @@ with slope 8 <N0> (at x = 16), with or without postselection, so E(0) and <N0> c
   - local pattern: L = 3.
 
   The full pattern at L = 4 is within 0.02 %. The local pattern at L = 4 is within 0.5 % (x = 1) and 0.19 % (x = 2).
+
+- Local LUCJ connectivity: SWAP-free on a square lattice only, not on heavy-hex. ffsim's heavy-hex pattern is directly
+  SWAP-free on heavy-hex only for N <= 4 as laid out here (`results/v2/phase4_gates.json`).
+- Penalty: recomputed at v1's Fig. 4 point (N = 2, x = 16, K = -14), lambda_c = 14.57. At K_c it is 16.51, 10.91, 8.42
+  for N = 2, 4, 6 (x = 16) and zero for odd N; at K = 0 it is zero for every N tested. v1 Eq. 8 is not in the repo, so
+  the comparison with its wording is still to be made.
+- v1 gradient variance: the slow decay goes with a small algebra (DLA dimension 4N^2 - 1 for N = 2, 3, 4), i.e. a
+  free-fermion circuit that cannot go below Hartree-Fock. Charge conservation alone does not give it: LUCJ local
+  conserves charge too and its variance falls much faster (`results/v2/phase4_gradvar.json`, `phase4_dla.json`).
+- v1 noise study: replaced by the noisy K_c estimate (`results/v2/phase5_kc.json`, `phase5_shots.json`,
+  `phase5_qpu.json`).
 
 ## Working rules
 

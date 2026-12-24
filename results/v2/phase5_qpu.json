@@ -1,0 +1,244 @@
+{
+  "meta": {
+    "script": "scripts/phase5_analysis.py",
+    "git_commit": "766fead63f8d7e852c85a2b43960a77d0817133a",
+    "code_sha256": "852fb64367ca4ab3bc6201b423f5fcb9aa197af8c26d498ad77447f56257e36f",
+    "python": "3.13.12",
+    "platform": "Linux",
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "physics-tenpy": "1.1.1",
+      "ffsim": "0.0.87",
+      "qiskit": "2.6.3",
+      "qiskit-aer": "0.18.4"
+    },
+    "conventions": [
+      "Site origin n=0 (zero background on the first site). Energies at odd N and K != 0 depend on this choice; odd N at K=0 and all even-N neutral energies do not.",
+      "Lattice mass m_lat = 0 corresponds to continuum m/g = 1/(4 sqrt(x)) for N_f = 2, from m_lat = m - N_f g^2 a/8 (Dempsey et al., PRR 4, 043133)."
+    ],
+    "parameters": {
+      "rate_s_per_shot": 0.0003173828125,
+      "rate_source": "v1 SamplerV2 jobs on ibm_marrakesh: 13 s QPU for 5 circuits x 8192 shots (results/ibm_N3_L2_K0_sampler_counts.json)",
+      "budgets_s": {
+        "per_28_days": 600,
+        "total": 10800
+      },
+      "circuits": "per N: 2 sectors x 3 measurement circuits x ZNE scales, + 2 readout-calibration circuits per measurement layout (6 layouts) if readout mitigation is on",
+      "caveats": [
+        "the rate is all-in at 5 circuits per job; per-circuit overhead was not measured separately",
+        "folded circuits (x3, x5 cz) are longer; the rate assumes per-shot time is dominated by reset and readout, as in the measured job",
+        "Pauli twirling on hardware means many randomized circuit instances with the shots split between them: same shot total, more circuits; per-circuit overhead not in the repo",
+        "noise-scale amplification (PEA) on hardware needs noise learning, not estimated here; gate folding needs none"
+      ]
+    },
+    "seeds": null,
+    "uncertainty": "estimate from one measured rate; see caveats"
+  },
+  "data": {
+    "plans": {
+      "ideal": {
+        "Ns": [
+          3,
+          4
+        ],
+        "x": 16.0,
+        "pattern": "heavyhex",
+        "circuits_per_N": 18,
+        "calibration_circuits_per_N": 12,
+        "shots_per_circuit": 300000,
+        "qpu_seconds": 5712.890625
+      },
+      "sampler": {
+        "Ns": [
+          3,
+          4
+        ],
+        "x": 16.0,
+        "pattern": "heavyhex",
+        "circuits_per_N": 18,
+        "calibration_circuits_per_N": 0,
+        "shots_per_circuit": 100000,
+        "qpu_seconds": 1142.578125
+      }
+    },
+    "scenarios": [
+      {
+        "stack": "ideal",
+        "Ns": [
+          3,
+          4
+        ],
+        "shots": 300000,
+        "n_scales": 3,
+        "readout_calibration": true,
+        "qpu_seconds": 5712.890625,
+        "fits_28_day_window": false,
+        "fits_total": true
+      },
+      {
+        "stack": "ideal",
+        "Ns": [
+          3
+        ],
+        "shots": 300000,
+        "n_scales": 3,
+        "readout_calibration": true,
+        "qpu_seconds": 2856.4453125,
+        "fits_28_day_window": false,
+        "fits_total": true
+      },
+      {
+        "stack": "ideal",
+        "Ns": [
+          3,
+          4
+        ],
+        "shots": 100000,
+        "n_scales": 3,
+        "readout_calibration": true,
+        "qpu_seconds": 1904.296875,
+        "fits_28_day_window": false,
+        "fits_total": true
+      },
+      {
+        "stack": "ideal",
+        "Ns": [
+          3
+        ],
+        "shots": 100000,
+        "n_scales": 3,
+        "readout_calibration": true,
+        "qpu_seconds": 952.1484375,
+        "fits_28_day_window": false,
+        "fits_total": true
+      },
+      {
+        "stack": "ideal",
+        "Ns": [
+          3
+        ],
+        "shots": 30000,
+        "n_scales": 3,
+        "readout_calibration": true,
+        "qpu_seconds": 285.64453125,
+        "fits_28_day_window": true,
+        "fits_total": true
+      },
+      {
+        "stack": "ideal",
+        "Ns": [
+          3,
+          4
+        ],
+        "shots": 30000,
+        "n_scales": 3,
+        "readout_calibration": true,
+        "qpu_seconds": 571.2890625,
+        "fits_28_day_window": true,
+        "fits_total": true
+      },
+      {
+        "stack": "ideal without ZNE",
+        "Ns": [
+          3,
+          4
+        ],
+        "shots": 300000,
+        "n_scales": 1,
+        "readout_calibration": true,
+        "qpu_seconds": 3427.734375,
+        "fits_28_day_window": false,
+        "fits_total": true
+      },
+      {
+        "stack": "sampler",
+        "Ns": [
+          3,
+          4
+        ],
+        "shots": 100000,
+        "n_scales": 3,
+        "readout_calibration": false,
+        "qpu_seconds": 1142.578125,
+        "fits_28_day_window": false,
+        "fits_total": true
+      },
+      {
+        "stack": "sampler",
+        "Ns": [
+          3
+        ],
+        "shots": 100000,
+        "n_scales": 3,
+        "readout_calibration": false,
+        "qpu_seconds": 571.2890625,
+        "fits_28_day_window": true,
+        "fits_total": true
+      },
+      {
+        "stack": "sampler",
+        "Ns": [
+          3,
+          4
+        ],
+        "shots": 100000,
+        "n_scales": 3,
+        "readout_calibration": false,
+        "qpu_seconds": 1142.578125,
+        "fits_28_day_window": false,
+        "fits_total": true
+      },
+      {
+        "stack": "sampler",
+        "Ns": [
+          3
+        ],
+        "shots": 100000,
+        "n_scales": 3,
+        "readout_calibration": false,
+        "qpu_seconds": 571.2890625,
+        "fits_28_day_window": true,
+        "fits_total": true
+      },
+      {
+        "stack": "sampler",
+        "Ns": [
+          3
+        ],
+        "shots": 30000,
+        "n_scales": 3,
+        "readout_calibration": false,
+        "qpu_seconds": 171.38671875,
+        "fits_28_day_window": true,
+        "fits_total": true
+      },
+      {
+        "stack": "sampler",
+        "Ns": [
+          3,
+          4
+        ],
+        "shots": 30000,
+        "n_scales": 3,
+        "readout_calibration": false,
+        "qpu_seconds": 342.7734375,
+        "fits_28_day_window": true,
+        "fits_total": true
+      },
+      {
+        "stack": "sampler without ZNE",
+        "Ns": [
+          3,
+          4
+        ],
+        "shots": 100000,
+        "n_scales": 1,
+        "readout_calibration": false,
+        "qpu_seconds": 380.859375,
+        "fits_28_day_window": true,
+        "fits_total": true
+      }
+    ]
+  }
+}
