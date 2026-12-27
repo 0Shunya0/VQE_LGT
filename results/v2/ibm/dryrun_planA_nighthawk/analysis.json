@@ -1,0 +1,198 @@
+{
+  "meta": {
+    "script": "scripts/ibm_analyze.py",
+    "git_commit": "67b181ba2b180de92b5313e15ccc6d53cc208068",
+    "code_sha256": "872046ba0e169c5b903a4b911f083271a40c7979bb6e797a711b7c3d73980729",
+    "python": "3.13.12",
+    "platform": "Linux",
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "physics-tenpy": "1.1.1",
+      "ffsim": "0.0.87",
+      "qiskit": "2.6.3",
+      "qiskit-aer": "0.18.4"
+    },
+    "conventions": [
+      "Site origin n=0 (zero background on the first site). Energies at odd N and K != 0 depend on this choice; odd N at K=0 and all even-N neutral energies do not.",
+      "Lattice mass m_lat = 0 corresponds to continuum m/g = 1/(4 sqrt(x)) for N_f = 2, from m_lat = m - N_f g^2 a/8 (Dempsey et al., PRR 4, 043133)."
+    ],
+    "parameters": {
+      "run_id": "dryrun_planA_nighthawk",
+      "bootstrap": 1000
+    },
+    "seeds": {
+      "bootstrap": 20270101
+    },
+    "uncertainty": "95% bootstrap intervals, statistical error only"
+  },
+  "data": {
+    "run_id": "dryrun_planA_nighthawk",
+    "plan": "A",
+    "mode": "dry-run",
+    "backend": "fake_nighthawk",
+    "x": 16.0,
+    "valid": true,
+    "problems": [],
+    "K_c": [
+      {
+        "N": 3,
+        "RO": 1,
+        "ZNE": "none",
+        "postsel": "none",
+        "K_c": 2.801482295229065,
+        "ci95": [
+          2.748146303709587,
+          2.8501132089531365
+        ],
+        "boot_std": 0.025894364760233237,
+        "rel_error": -0.021406305846424667,
+        "rel_ci95": [
+          -0.040037251707220056,
+          -0.004418904001212698
+        ],
+        "exact_in_ci": false
+      },
+      {
+        "N": 3,
+        "RO": 1,
+        "ZNE": "pea",
+        "postsel": "none",
+        "linear_fallbacks": 0,
+        "K_c_service_extrapolation": 2.859695952110197,
+        "K_c": 2.859695952110197,
+        "ci95": [
+          2.790433086312591,
+          2.9259467371656385
+        ],
+        "boot_std": 0.03403574960520849,
+        "rel_error": -0.0010715289197557043,
+        "rel_ci95": [
+          -0.025265936224764363,
+          0.022070719952703488
+        ],
+        "exact_in_ci": true
+      },
+      {
+        "N": 4,
+        "RO": 1,
+        "ZNE": "none",
+        "postsel": "none",
+        "K_c": 2.2470621123826326,
+        "ci95": [
+          2.1859734401380235,
+          2.3069817454799377
+        ],
+        "boot_std": 0.032326663966601596,
+        "rel_error": -0.08555203846932091,
+        "rel_ci95": [
+          -0.1104122377040746,
+          -0.06116758285523127
+        ],
+        "exact_in_ci": false
+      },
+      {
+        "N": 4,
+        "RO": 1,
+        "ZNE": "pea",
+        "postsel": "none",
+        "linear_fallbacks": 85,
+        "K_c_service_extrapolation": 2.447864564770882,
+        "K_c": 2.4478645647708817,
+        "ci95": [
+          2.3565196638782973,
+          2.5329530734384287
+        ],
+        "boot_std": 0.04553593439167347,
+        "rel_error": -0.0038349411781856135,
+        "rel_ci95": [
+          -0.04100799391987242,
+          0.030792055944835806
+        ],
+        "exact_in_ci": true
+      }
+    ],
+    "references": {
+      "3": {
+        "K_c_exact": 2.8627634859758406,
+        "K_c_UHF": 2.8620593044560896
+      },
+      "4": {
+        "K_c_exact": 2.4572881201695864,
+        "K_c_UHF": 2.457225335933342
+      }
+    },
+    "mirrors": [
+      {
+        "name": "mirror_N3_A",
+        "cz": 68,
+        "p_all_zero": 0.7986,
+        "p_all_zero_readout_mitigated": 0.8275746919063872
+      },
+      {
+        "name": "mirror_N4_A",
+        "cz": 120,
+        "p_all_zero": 0.6508,
+        "p_all_zero_readout_mitigated": 0.6722508371893394
+      }
+    ],
+    "readout": {
+      "20": {
+        "p1_given_0": 0.0024,
+        "p0_given_1": 0.0028000000000000247
+      },
+      "21": {
+        "p1_given_0": 0.0242,
+        "p0_given_1": 0.008499999999999952
+      },
+      "22": {
+        "p1_given_0": 0.0014,
+        "p0_given_1": 0.0040999999999999925
+      },
+      "30": {
+        "p1_given_0": 0.005,
+        "p0_given_1": 0.006700000000000039
+      },
+      "31": {
+        "p1_given_0": 0.001,
+        "p0_given_1": 0.0030000000000000027
+      },
+      "32": {
+        "p1_given_0": 0.0019,
+        "p0_given_1": 0.007499999999999951
+      },
+      "66": {
+        "p1_given_0": 0.0036,
+        "p0_given_1": 0.0039000000000000146
+      },
+      "67": {
+        "p1_given_0": 0.0024,
+        "p0_given_1": 0.0020999999999999908
+      },
+      "68": {
+        "p1_given_0": 0.0019,
+        "p0_given_1": 0.008000000000000007
+      },
+      "69": {
+        "p1_given_0": 0.0051,
+        "p0_given_1": 0.005600000000000049
+      },
+      "76": {
+        "p1_given_0": 0.0087,
+        "p0_given_1": 0.011900000000000022
+      },
+      "77": {
+        "p1_given_0": 0.0063,
+        "p0_given_1": 0.007600000000000051
+      },
+      "78": {
+        "p1_given_0": 0.0012,
+        "p0_given_1": 0.008199999999999985
+      },
+      "79": {
+        "p1_given_0": 0.0042,
+        "p0_given_1": 0.0046000000000000485
+      }
+    }
+  }
+}

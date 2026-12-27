@@ -1,0 +1,174 @@
+{
+  "meta": {
+    "script": "scripts/ibm_analyze.py",
+    "git_commit": "67b181ba2b180de92b5313e15ccc6d53cc208068",
+    "code_sha256": "872046ba0e169c5b903a4b911f083271a40c7979bb6e797a711b7c3d73980729",
+    "python": "3.13.12",
+    "platform": "Linux",
+    "packages": {
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "physics-tenpy": "1.1.1",
+      "ffsim": "0.0.87",
+      "qiskit": "2.6.3",
+      "qiskit-aer": "0.18.4"
+    },
+    "conventions": [
+      "Site origin n=0 (zero background on the first site). Energies at odd N and K != 0 depend on this choice; odd N at K=0 and all even-N neutral energies do not.",
+      "Lattice mass m_lat = 0 corresponds to continuum m/g = 1/(4 sqrt(x)) for N_f = 2, from m_lat = m - N_f g^2 a/8 (Dempsey et al., PRR 4, 043133)."
+    ],
+    "parameters": {
+      "run_id": "dryrun_planA_heron",
+      "bootstrap": 1000
+    },
+    "seeds": {
+      "bootstrap": 20270101
+    },
+    "uncertainty": "95% bootstrap intervals, statistical error only"
+  },
+  "data": {
+    "run_id": "dryrun_planA_heron",
+    "plan": "A",
+    "mode": "dry-run",
+    "backend": "fake_marrakesh",
+    "x": 16.0,
+    "valid": true,
+    "problems": [],
+    "K_c": [
+      {
+        "N": 3,
+        "RO": 1,
+        "ZNE": "none",
+        "postsel": "none",
+        "K_c": 2.721717884833779,
+        "ci95": [
+          2.6695658928150126,
+          2.769536290770423
+        ],
+        "boot_std": 0.025360617428833762,
+        "rel_error": -0.049269037359536805,
+        "rel_ci95": [
+          -0.06748639701018544,
+          -0.032565454904717406
+        ],
+        "exact_in_ci": false
+      },
+      {
+        "N": 3,
+        "RO": 1,
+        "ZNE": "pea",
+        "postsel": "none",
+        "linear_fallbacks": 0,
+        "K_c_service_extrapolation": 2.814256090074989,
+        "K_c": 2.814256090074989,
+        "ci95": [
+          2.7488793944328465,
+          2.8772621376543874
+        ],
+        "boot_std": 0.03245284712971509,
+        "rel_error": -0.01694425548547074,
+        "rel_ci95": [
+          -0.03978117371584888,
+          0.005064564973520591
+        ],
+        "exact_in_ci": true
+      },
+      {
+        "N": 4,
+        "RO": 1,
+        "ZNE": "none",
+        "postsel": "none",
+        "K_c": 2.3817015787754214,
+        "ci95": [
+          2.321690032457405,
+          2.4409643200571622
+        ],
+        "boot_std": 0.03196531752225999,
+        "rel_error": -0.030760146021846402,
+        "rel_ci95": [
+          -0.055182005967954306,
+          -0.006643014296303873
+        ],
+        "exact_in_ci": false
+      },
+      {
+        "N": 4,
+        "RO": 1,
+        "ZNE": "pea",
+        "postsel": "none",
+        "linear_fallbacks": 524,
+        "K_c_service_extrapolation": 2.3669238920129803,
+        "K_c": 2.3669238920129794,
+        "ci95": [
+          2.2892400416201446,
+          2.4480417913682717
+        ],
+        "boot_std": 0.041755445014548975,
+        "rel_error": -0.0367739653380047,
+        "rel_ci95": [
+          -0.06838761688956696,
+          -0.0037628183384033065
+        ],
+        "exact_in_ci": false
+      }
+    ],
+    "references": {
+      "3": {
+        "K_c_exact": 2.8627634859758406,
+        "K_c_UHF": 2.8620593044560896
+      },
+      "4": {
+        "K_c_exact": 2.4572881201695864,
+        "K_c_UHF": 2.457225335933342
+      }
+    },
+    "mirrors": [
+      {
+        "name": "mirror_N3_A",
+        "cz": 60,
+        "p_all_zero": 0.7953,
+        "p_all_zero_readout_mitigated": 0.8153055833045149
+      },
+      {
+        "name": "mirror_N4_A",
+        "cz": 108,
+        "p_all_zero": 0.676,
+        "p_all_zero_readout_mitigated": 0.7008557252524226
+      }
+    ],
+    "readout": {
+      "11": {
+        "p1_given_0": 0.006,
+        "p0_given_1": 0.010199999999999987
+      },
+      "12": {
+        "p1_given_0": 0.0023,
+        "p0_given_1": 0.005600000000000049
+      },
+      "13": {
+        "p1_given_0": 0.0033,
+        "p0_given_1": 0.005199999999999982
+      },
+      "14": {
+        "p1_given_0": 0.0022,
+        "p0_given_1": 0.005700000000000038
+      },
+      "15": {
+        "p1_given_0": 0.0093,
+        "p0_given_1": 0.010199999999999987
+      },
+      "19": {
+        "p1_given_0": 0.0026,
+        "p0_given_1": 0.007000000000000006
+      },
+      "34": {
+        "p1_given_0": 0.0033,
+        "p0_given_1": 0.006900000000000017
+      },
+      "35": {
+        "p1_given_0": 0.0084,
+        "p0_given_1": 0.0050000000000000044
+      }
+    }
+  }
+}

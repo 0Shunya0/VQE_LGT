@@ -1,5 +1,9 @@
 # Disentangling Expressibility, Symmetry Protection, and Hardware Noise in Variational Quantum Simulation of the Two-Flavor Schwinger Model
 
+**Status.** The paper is being revised. The v2 section below (conventions, reproduction, figure map) is
+current. The rest of this README describes the v1 code and numbers, several of which v2 withdraws or
+replaces; `docs/revision_notes.md` has the complete old-versus-new list.
+
 Simulation code for the paper of the same title (not yet submitted or
 preprinted; a link will be added here once it is). It
 implements the two-flavor Schwinger model (a 1+1D lattice gauge theory) on a
@@ -71,11 +75,11 @@ versions, which remain in git history. What is not: the manuscript
 regenerates them (`experiments/exp04_gradvar.py` is byte-identical; the
 COBYLA-heavy sweeps match to optimizer tolerance).
 
-## v2: conventions and data (in progress)
+## v2: conventions and reproduction
 
 The v2 rebuild lives in `schwinger/lattice.py` (conventions and the single
-Hamiltonian builder), `schwinger/dmrg.py`, `scripts/phase*.py` and `results/v2/`.
-Everything below this section describes the v1 code and numbers.
+Hamiltonian builder), the other v2 modules in `schwinger/`, `scripts/` and
+`results/v2/`. Everything below this section describes the v1 code and numbers.
 
 - **Site origin.** Sites are n = 0..N-1 with zero background charge on n = 0
   (Melzer et al., arXiv:2504.20824): Q_n = n_{n,0} + n_{n,1} - (1 - (-1)^n). The
@@ -88,42 +92,116 @@ Everything below this section describes the v1 code and numbers.
   continuum mass **m/g = 1/(4 sqrt(x))**: 0.2500, 0.1768, 0.1250, 0.0884, 0.0625,
   0.0442 at x = 1, 2, 4, 8, 16, 32. It is not the chiral limit at finite x.
 
-Environment (Linux or WSL, Python 3.13): `pip install -r requirements-v2.txt`.
+### Reproduce
 
-| command | output |
-|---|---|
-| `python scripts/phase0_foundations.py` | `results/v2/phase0_foundations.json` |
-| `python scripts/phase1_ed.py` | `results/v2/phase1_ed.json`, `phase1_ksweep.json` |
-| `python scripts/phase1_dmrg.py` (after `phase1_ed.py`) | `results/v2/phase1_dmrg.json` |
-| `python scripts/phase1_report.py` (after both) | `results/v2/phase1_validation.json`, `.md`: per-point validation, misses flagged |
-| `python scripts/phase2_hf.py` | `results/v2/phase2_hf.json`: GHF / UHF / RHF, GHF on a K grid, UHF-vs-ED fidelities |
-| `python scripts/phase2_v1.py` | `results/v2/phase2_v1_slater.json`, `phase2_seeded.json`, `phase2_params.json` |
-| `python scripts/phase2_refstates.py` | `results/v2/phase2_refstates.json` |
-| `python scripts/phase2_analysis.py` (after the three above) | `results/v2/phase2_hf_error.json`, `phase2_kc.json` |
-| `python scripts/phase2_figures.py` | draft figures in `results/v2/figures/` |
-| `python scripts/phase3_gates.py` | `results/v2/phase3_gates.json`: CX counts of UHF + L LUCJ layers (line, all-to-all, ladder) |
-| `python scripts/phase3_lucj.py` | `results/v2/phase3_lucj.json`, `phase3_lucj_params.npz`: LUCJ on the UHF seed, N = 2..12 |
-| `python scripts/phase3_analysis.py` (after the two above and `phase2_analysis.py`) | `results/v2/phase3_summary.json`: K_c(L), thresholds, costs |
-| `python scripts/phase3_figures.py` | `results/v2/figures/phase3_kc`, `phase3_cost` |
-| `python scripts/phase4_gates.py` | `results/v2/phase4_gates.json`: heavy-hex correction (three LUCJ patterns on a heavy-hex map), HW / v1 CX counts, the matched-depth table |
-| `python scripts/phase4_gradvar.py` | `results/v2/phase4_gradvar.json`: gradient variance, N = 2..8, raw and normalized, exp vs power-law fits |
-| `python scripts/phase4_dla.py` (after `phase4_gradvar.py`) | `results/v2/phase4_dla.json`: DLA dimensions, N = 2..4, compared with the gradient variance |
-| `python scripts/phase4_ansatz.py` (after `phase4_gates.py`) | `results/v2/phase4_ansatz.json`: 50-restart distributions, HW / v1 / LUCJ local / LUCJ heavy-hex |
-| `python scripts/phase4_penalty.py` (after `phase4_gates.py`) | `results/v2/phase4_penalty.json`: exact penalty threshold table and the HW lambda sweep |
-| `python scripts/phase5_circuits.py` | `results/v2/phase5_circuits.json`, `phase5_params.npz`, `phase5_circuits/*.qpy`: noise-study circuits, transpiled to FakeNighthawk / FakeMarrakesh |
-| `python scripts/phase5_noise.py` (after `phase5_circuits.py`) | `results/v2/phase5_noise.json`, `phase5_distributions.npz`: exact noisy distributions per model, variant, scale |
-| `python scripts/phase5_inloop.py` (after `phase5_circuits.py`) | `results/v2/phase5_inloop.json`: one in-loop noisy optimization (N = 3, x = 16, L = 1) |
-| `python scripts/phase5_analysis.py` (after `phase5_noise.py`) | `results/v2/phase5_kc.json`, `phase5_shots.json`, `phase5_qpu.json`: K_c error table, shot budget, QPU estimate |
-| `python scripts/phase45_figures.py` | draft figures `results/v2/figures/phase4_*`, `phase5_*` |
-| `python -m pytest tests/test_foundations.py tests/test_phase1.py tests/test_phase2.py tests/test_phase3.py tests/test_phase4.py tests/test_phase5.py` | v2 tests |
+Linux or WSL, Python 3.13 (used: 3.13.12 in WSL Ubuntu on a 12-core laptop). `requirements-v2.txt` pins
+every package. No IBM account is needed.
 
-Phase 3 (`schwinger/lucj.py`): the spin-unbalanced LUCJ operator of ffsim (flavor 0 =
-alpha) on the UHF determinant, with an exact adjoint gradient. `phase3_lucj.py` takes
-about 11 h (10 h 55 min wall time, measured) on 20 worker processes (12-core laptop);
-`phase3_gates.py` takes about 1 min on 6 workers; the analysis and figure scripts take seconds.
-The compute tiers per N are listed in its docstring and in `docs/revision_notes.md`.
+```bash
+python -m venv ~/envs/schwinger-v2 && source ~/envs/schwinger-v2/bin/activate
+pip install -r requirements-v2.txt
+python scripts/make_all.py --quick     # tests, and all figures from the committed JSON (about 1 min)
+python scripts/make_all.py             # every JSON and figure, in order
+python scripts/make_all.py --list      # the steps; --from STEP and --only STEP run part of them
+```
 
-Long sweeps cache finished points in `.cache/v2/` and resume after an interruption.
+Long sweeps store finished points in `.cache/v2/` (not in git) and resume after an interruption. With a
+complete cache `make_all.py` takes about 5 min. From a fresh clone there is no cache, and it takes about a day.
+Each step logs to `.cache/v2/logs/make_all/`.
+
+### Scripts, outputs and runtimes without cache
+
+All JSON files are in `results/v2/`. Runtimes are for up to 16-20 worker processes; "~" marks values
+reconstructed from cache timestamps.
+
+| phase | script (`scripts/`) | output | runtime |
+|---|---|---|---|
+| 0 | `phase0_foundations.py` | `phase0_foundations.json` | 5 s |
+| 1 | `phase1_ed.py` | `phase1_ed.json`, `phase1_ksweep.json` | ~23 min |
+| 1 | `phase1_dmrg.py` | `phase1_dmrg.json` | ~2 h 15 min |
+| 1 | `phase1_report.py` | `phase1_validation.json`, `.md`: misses flagged per point | seconds |
+| 2 | `phase2_hf.py` | `phase2_hf.json`: GHF / UHF / RHF | ~11 min |
+| 2 | `phase2_v1.py` | `phase2_v1_slater.json`, `phase2_seeded.json`, `phase2_params.json` | ~5 min |
+| 2 | `phase2_refstates.py` | `phase2_refstates.json` | ~3 min |
+| 2 | `phase2_analysis.py` | `phase2_hf_error.json`, `phase2_kc.json` | seconds |
+| 3 | `phase3_gates.py` | `phase3_gates.json`: CX counts of UHF + L LUCJ layers | ~12 min |
+| 3 | `phase3_lucj.py` | `phase3_lucj.json`, `phase3_lucj_params.npz`: N = 2..12 | 10 h 55 min |
+| 3 | `phase3_analysis.py` | `phase3_summary.json`: K_c(L), thresholds, costs | seconds |
+| 4 | `phase4_gates.py` | `phase4_gates.json`: heavy-hex counts, matched depths | ~1 min |
+| 4 | `phase4_gradvar.py` | `phase4_gradvar.json`: gradient variance, N = 2..8 | ~1 min |
+| 4 | `phase4_dla.py` | `phase4_dla.json`: DLA dimensions, N = 2..4 | ~1 min |
+| 4 | `phase4_ansatz.py` | `phase4_ansatz.json`: 50-restart distributions | ~1 h 45 min |
+| 4 | `phase4_penalty.py` | `phase4_penalty.json`: penalty thresholds | ~6 min |
+| 5 | `phase5_circuits.py` | `phase5_circuits.json`, `phase5_params.npz`, `phase5_circuits/*.qpy` | ~1 min |
+| 5 | `phase5_noise.py` | `phase5_noise.json`, `phase5_distributions.npz` | ~2 min |
+| 5 | `phase5_inloop.py` | `phase5_inloop.json` | 30 s |
+| 5 | `phase5_analysis.py` | `phase5_kc.json`, `phase5_shots.json`, `phase5_qpu.json` | 30 s |
+| 5b | `phase5b_lucj.py` | `phase5b_lucj.json`, `phase5b_lucj_params.npz`: heavy-hex pattern, N = 2..12 | several hours (interrupted, total not measured) |
+| 5b | `phase5b_holdout.py` | `phase5b_holdout.json`: exact noisy K_c at N = 5, 6 | 14 min |
+| 5b | `phase5b_crossover.py` | `phase5b_crossover.json`: predicted noisy K_c error against HF | 5 s |
+| 5b | `phase5b_gradvar.py` | `phase5b_gradvar.json`: gradient variance near the UHF point | 30 s |
+| 6 | `ibm_plan_a.py`, `ibm_plan_b.py`, `ibm_analyze.py` | `ibm/<run_id>/` | about 15 s per dry run |
+| 7 | `melzer_check.py` | `melzer_check.json`; skipped until `docs/melzer_hardware.md` exists | seconds |
+| - | `phase2_figures.py`, `phase3_figures.py`, `phase45_figures.py`, `phase5b_figures.py` | `figures/` | 5-20 s each |
+
+Tests: `python -m pytest tests/test_foundations.py tests/test_phase1.py ... tests/test_phase6.py`
+(all seven files run in `make_all.py --quick`). Compute tiers per N are in the docstring of `phase3_lucj.py`
+and in `docs/revision_notes.md`.
+
+### Map: paper figures and tables
+
+The manuscript source is not in this repository, so this map covers every item the repository refers to.
+**v1 Tables III, VI, VII and IX are not mentioned anywhere here and could not be mapped.** v1 scripts are listed
+under "Figures" and "Reproducing the experiments" below.
+
+| v1 item | v1 source | v2 replacement (script -> JSON) |
+|---|---|---|
+| Table I (N = 2 benchmark) | `schwinger/core.py` | `phase0_foundations.py` -> `phase0_foundations.json` |
+| Table II (K = 0 ground states) | `schwinger/core.py` | `phase0_foundations.py` -> `phase0_foundations.json`; larger N: `phase1_ed.json`, `phase1_dmrg.json` |
+| Table IV (energy against depth) | `experiments/regen_precomputed_*.py` | `phase2_v1.py` -> `phase2_v1_slater.json`; LUCJ: `phase3_analysis.py` -> `phase3_summary.json` |
+| Table V (extra layer near the boundary) | `schwinger/core.py` | `phase2_refstates.py` -> `phase2_refstates.json` |
+| Table VIII (noise at N = 3) | `experiments/exp01`, `exp02` | withdrawn; `phase5_analysis.py` -> `phase5_kc.json` |
+| Table X (noise at N = 4) | `experiments/exp03_N4_spot.py` | `phase5_analysis.py` -> `phase5_kc.json` (N = 4 rows) |
+| Fig. 1 (exact results) | `figures/make_fig1.py` | `phase1_ed.json`, `phase1_dmrg.json`; no v2 figure script |
+| Fig. 2 (expressibility, p/d, cost) | `figures/make_fig2.py` | `phase3_figures.py` -> `phase3_kc`, `phase3_cost` from `phase3_summary.json` |
+| Fig. 3 (K sweep, two ansatze) | `figures/make_fig3.py` | `phase1_ksweep.json` (exact), `phase4_ansatz.json`; figure `phase4_restarts_x1`, `_x16` |
+| Fig. 4 (penalty) | `figures/make_fig4.py` | `phase45_figures.py` -> `phase4_penalty` from `phase4_penalty.json` |
+| Fig. 5 (optimizer stability) | `figures/make_fig5.py` | `phase45_figures.py` -> `phase4_restarts_x1`, `_x16` from `phase4_ansatz.json` |
+| Fig. 6 (phase boundary with noise) | `figures/make_fig6.py` | `phase45_figures.py` -> `phase5_kc_vs_p` from `phase5_kc.json` |
+| Fig. 7 (ZNE residual) | `figures/make_fig7.py` | `phase45_figures.py` -> `phase5_kc_vs_p` from `phase5_kc.json` |
+
+Figures new in v2, all in `results/v2/figures/` as PDF and PNG:
+
+| figure | script | data |
+|---|---|---|
+| `phase2_hf_error`, `phase2_kc`, `phase2_occupations` | `phase2_figures.py` | `phase2_hf_error.json`, `phase2_kc.json`, `phase2_v1_slater.json` |
+| `phase4_gradvar` | `phase45_figures.py` | `phase4_gradvar.json`, `phase4_dla.json` |
+| `phase5_shots` | `phase45_figures.py` | `phase5_shots.json` |
+| `phase5b_crossover` (postselected), `phase5b_crossover_nops` (not) | `phase5b_figures.py` | `phase5b_crossover.json` (includes the points of `phase5b_holdout.json`) |
+| `phase5b_gradvar` | `phase5b_figures.py` | `phase5b_gradvar.json` |
+
+Captions of the phase 5b figures, with the model assumptions, are written to `phase5b_captions.md`.
+
+### IBM hardware scripts
+
+No v2 job has been submitted. Both scripts default to a dry run: an offline fake backend, simulated locally, that
+writes the same files a hardware run writes.
+
+```bash
+python scripts/ibm_plan_a.py --backend-type heron        # Estimator: PEA ZNE, twirling, TREX; N = 3, 4
+python scripts/ibm_plan_b.py --backend-type nighthawk    # Sampler: gate folding, readout mitigation; N = 3
+python scripts/ibm_analyze.py RUN_ID                     # K_c with confidence intervals
+```
+
+- `--backend-type heron` uses the heavy-hex LUCJ pattern, `nighthawk` the local (square-lattice) pattern.
+- Hardware needs `--mode submit --confirm --backend NAME`. The QPU-time estimate is printed first, and the script
+  refuses to submit when it exceeds `--max-seconds` (default 600).
+- At default settings Plan B is estimated at 581 s. Plan A is estimated at 1301 s (Heron) and 1441 s (Nighthawk), so
+  it is refused unless `--max-seconds` is raised or the noise learning is cut with `--learn-randomizations`.
+- Plan A sends three jobs, and the last needs the result of the second. If the script is interrupted in between,
+  `--retrieve RUN_ID --confirm` continues the run.
+- Every run includes a two-direction readout calibration and a mirror circuit; the analysis marks a run invalid when
+  its jobs finished on different UTC days.
 
 ## Install
 
